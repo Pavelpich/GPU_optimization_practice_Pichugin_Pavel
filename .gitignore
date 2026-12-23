@@ -2,14 +2,11 @@
 __pycache__/
 .pytest_cache/
 .venv/
-# выборки строятся генератором: python generate.py --split all
 data/
-# экспорт и веса моделей большие, их можно получить заново (train.py, export.py)
 exports/
 models/**/model.pt
 *.mlpackage
 deploy/*_fp32.onnx
-# исходный файл powermetrics занимает сотни мегабайт
 results/power_*.txt
 results_*.zip
 logs/stages/

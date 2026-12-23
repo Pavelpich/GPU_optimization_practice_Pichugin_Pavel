@@ -1,8 +1,3 @@
-"""Стабильность работы: длительная нагрузка, рост памяти, наибольший пакет, смешанная точность,
-разброс замеров и повторяемость генератора.
-
-Пример: python bench_stability.py --stand mac --device mps --minutes 10
-"""
 import argparse
 import csv
 import json
@@ -52,7 +47,6 @@ def train_args(cfg, device, extra=()):
 
 
 def per_interval(times, images, start, interval):
-    """Скорость по интервалам: список (номер интервала, изображений в секунду)."""
     if len(times) < 2:
         return []
     times, images = np.array(times) - start, np.array(images)
@@ -102,7 +96,6 @@ def long_train(args, report, timeline):
         writer.writerow(["second", "images_per_sec_10s"])
         for k, ips in per_interval(times, images, start, 10):
             writer.writerow([k * 10, round(ips, 1)])
-    # рост памяти за первые 2 000 пакетов и далее
     with open(os.path.join(args.results, "stability_memory_%s.csv" % args.stand), "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["batch", "device_mem_mb", "rss_mb"])
@@ -162,7 +155,6 @@ def max_batch(args, report):
     cfg = best_train_config(args.stand, args.results)
     env = dict(os.environ)
     if args.device == "mps":
-        # без ограничения MPS может уйти в подкачку раньше, чем выдаст ошибку нехватки памяти
         env["PYTORCH_MPS_HIGH_WATERMARK_RATIO"] = str(args.mps_watermark)
     modes = ["off"] + ([cfg["amp"]] if cfg["amp"] != "off" else [])
     for amp in modes:
@@ -296,7 +288,6 @@ def main():
     heavy = {"long_infer", "long_train", "max_batch"}
     for name in tests:
         if name in ("long_infer", "long_train") and args.cooldown:
-            # длительная нагрузка начинается с остывшего устройства, иначе снижение частот не видно
             print("охлаждение перед %s: %d с" % (name, args.cooldown), flush=True)
             time.sleep(args.cooldown)
         elif name in heavy and args.pause:

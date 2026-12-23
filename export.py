@@ -1,7 +1,3 @@
-"""Экспорт обученной модели: ONNX FP32, ONNX INT8 (статическая квантизация QDQ), Core ML (только Mac).
-
-Пример: python export.py --checkpoint models/mac/Q2_resnet18_s0/model.pt --out exports/mac/resnet18 --stand mac
-"""
 import argparse
 import csv
 import os
@@ -32,7 +28,6 @@ def as_input(x_u8):
 
 
 def export_onnx(model, path, h, w, batch=None):
-    """batch=None - переменный размер пакета; иначе фиксированный."""
     example = torch.randn(batch or 2, 1, h, w)
     try:
         dynamic = None if batch else {"x": {0: torch.export.Dim("batch", min=1, max=1024)}}
@@ -60,8 +55,6 @@ def check_onnx(model, path, x_u8):
 
 
 class ValReader:
-    """Калибровочные данные для статической квантизации: изображения проверочной выборки."""
-
     def __init__(self, x_u8, batch=16):
         self.batches = [as_input(x_u8[i:i + batch]).numpy() for i in range(0, len(x_u8), batch)]
         self.pos = 0
@@ -92,7 +85,6 @@ def quantize_int8(fp32_path, int8_path, x_calib):
 
 
 def export_coreml(model, out_dir, name, h, w):
-    """Core ML (ML Program): FP16 и вариант с весами INT8. Пакеты 1 и 64 через EnumeratedShapes."""
     import coremltools as ct
     from coremltools.optimize.coreml import OpLinearQuantizerConfig, OptimizationConfig, linear_quantize_weights
 

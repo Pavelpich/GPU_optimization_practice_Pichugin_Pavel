@@ -1,11 +1,3 @@
-"""Качество после оптимизаций обучения: полное обучение одинаковой длины (Q1-Q6).
-
-Q1 - исходная настройка (FP32, пакет 64, eager), Q2 - лучшая настройка из лестницы обучения,
-Q3, Q4 - лёгкие сети с лучшими настройками, Q5 - разрешение 0,75 от рабочего,
-Q6 - смешанная точность, если в Q2 её нет, но на устройстве она работает.
-
-Пример: python bench_quality.py --stand mac --device mps --epochs 10
-"""
 import argparse
 import csv
 import json
@@ -28,12 +20,6 @@ FIELDS = ["stand", "run", "model", "seed", "device", "epochs", "batch", "amp", "
 
 
 def best_config(stand, results):
-    """Лучшая настройка ResNet-18 из лестницы обучения.
-
-    Берётся по проходу B: он идёт после прохода A, и все конфигурации в нём замеряются в одинаковом
-    тепловом режиме. Проход A начинается с холодного устройства, и на ноутбуке без вентилятора первые
-    ступени получают преимущество. Если прохода B нет, используется решение прохода A.
-    """
     with open(os.path.join(results, "train_ladder_decisions_%s.json" % stand), encoding="utf-8") as f:
         info = json.load(f)
     runs_path = os.path.join(results, "train_ladder_runs_%s.csv" % stand)
@@ -143,7 +129,6 @@ def main():
             if cfg.get(key):
                 cmd.append("--" + key.replace("_", "-"))
         if model == "efficientnet_b0":
-            # на MPS проверка EfficientNet-B0 пакетом 256 идёт в десятки раз медленнее обучения
             cmd += ["--eval-batch", "64"]
         if args.per_class:
             cmd += ["--per-class", str(args.per_class)]
@@ -185,9 +170,7 @@ def main():
             writer.writerow(row)
 
 
-
 def select_models(stand, results=config.RESULTS_DIR):
-    """Лучшая resnet18 и лучшая лёгкая сеть по macro-F1 (запуски на рабочем разрешении)."""
     path = os.path.join(results, "quality_%s.csv" % stand)
     with open(path, encoding="utf-8") as f:
         rows = [r for r in csv.DictReader(f) if r["status"] == "ok" and float(r["input_scale"]) == 1.0]

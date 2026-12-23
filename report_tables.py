@@ -1,8 +1,3 @@
-"""Таблицы для README и сводные числа для отчёта. Всё берётся только из CSV и JSON в папке results.
-
-Пример: python report_tables.py --stands mac,container,colab
-Результат: results/summary_tables.md и results/key_numbers.json
-"""
 import argparse
 import csv
 import json

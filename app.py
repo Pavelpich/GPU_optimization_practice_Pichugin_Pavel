@@ -1,9 +1,3 @@
-"""Веб-страница прототипа: загрузка скана тестовой страницы -> вид дефекта и рекомендация.
-
-Запуск: uvicorn app:app --host 127.0.0.1 --port 8000
-Модель по умолчанию: ONNX Runtime на CPU, INT8 (как для сервера пилота без видеокарты).
-Переменные окружения: MODEL_PATH, THREADS, LOG_PATH.
-"""
 import csv
 import hashlib
 import html

@@ -1,7 +1,4 @@
 #!/bin/bash
-# Окружение для замеров на Mac: виртуальное окружение ~/practice2/.venv и проверка устройства.
-# Запуск из Терминала: bash ~/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/setup_mac.sh
-
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 VENV="$(dirname "$REPO")/.venv"
 mkdir -p "$REPO/logs" "$REPO/results"
@@ -34,7 +31,6 @@ main() {
     fi
     "$VENV/bin/python" -m pip install --upgrade pip
     "$VENV/bin/python" -m pip install -r "$REPO/mac/requirements-mac.in" || { echo "ОШИБКА: пакеты не установлены"; return 1; }
-    # coremltools отдельно: если для этой версии Python нет сборки, остальное всё равно работает
     "$VENV/bin/python" -m pip install coremltools || echo "ПРЕДУПРЕЖДЕНИЕ: coremltools не установлен"
     "$VENV/bin/python" -m pip freeze > "$REPO/results/pip_freeze_mac.txt"
     cd "$REPO" && "$VENV/bin/python" env_info.py --stand mac --probe

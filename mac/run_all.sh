@@ -1,8 +1,4 @@
 #!/bin/bash
-# Полный замер на Mac (стенд A). Запуск из Терминала:
-#   bash ~/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/run_all.sh
-# Этапы, завершённые раньше, при повторном запуске пропускаются (метки в logs/stages).
-
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 VENV="$(dirname "$REPO")/.venv"
 PY="$VENV/bin/python"
@@ -10,7 +6,6 @@ EPOCHS="${EPOCHS:-10}"
 PAUSE="${PAUSE:-60}"
 MINUTES="${MINUTES:-10}"
 
-# не давать Mac засыпать на время замеров
 if [ -z "$UNDER_CAFFEINATE" ]; then
     export UNDER_CAFFEINATE=1
     exec caffeinate -i -s /bin/bash "$0" "$@"

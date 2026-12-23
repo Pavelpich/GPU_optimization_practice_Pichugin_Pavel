@@ -1,7 +1,3 @@
-"""Рисунки для отчёта. Строятся только из CSV в папке results.
-
-Пример: python make_figures.py --stand mac
-"""
 import argparse
 import csv
 import json
@@ -10,11 +6,11 @@ import os
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import matplotlib.ticker  # noqa: E402
-import numpy as np  # noqa: E402
+import matplotlib.pyplot as plt
+import matplotlib.ticker
+import numpy as np
 
-import config  # noqa: E402
+import config
 
 BLUE, ORANGE, AQUA, GRAY = "#257de0", "#f47230", "#00b894", "#b9b9b9"
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
@@ -93,7 +89,6 @@ def fnum(value):
 
 
 def ru(text):
-    """Десятичная запятая в подписях."""
     return text.replace(".", ",")
 
 
@@ -108,7 +103,6 @@ def ladder_label(step, variant):
 
 
 def fig_train_ladder(rows, path, stand, freq_rows=None):
-    """Скорость по ступеням: проходы A и B; если есть powermetrics, ещё и скорость на 1 ГГц частоты GPU."""
     order = [(r["step"], r["variant"]) for r in rows]
     status = {(r["step"], r["variant"]): r for r in rows}
     by_pass = {}
@@ -214,7 +208,6 @@ def fig_infer(rows, path, stand, model="resnet18"):
 
 
 def fig_stability(results, path, stand):
-    """Поминутная скорость при длительной нагрузке, в процентах от первой минуты."""
     rows = read_csv(os.path.join(results, "stability_%s.csv" % stand))
     series = []
     for test, label, color in [("long_train", "обучение", BLUE), ("long_infer", "распознавание", ORANGE)]:
@@ -286,7 +279,6 @@ def fig_strength(results, path, stand):
     bins = ["acc_defects_s025_040", "acc_defects_s040_055", "acc_defects_s055_070", "acc_defects_s070_100"]
     x = np.arange(len(bins))
     fig, ax = plt.subplots(figsize=(7, 3.6))
-    # постоянный порядок цветов: запуск Q1-Q6 всегда одного цвета
     colors = {"Q1": BLUE, "Q2": ORANGE, "Q3": AQUA, "Q4": "#f2a600", "Q5": "#ee7fac", "Q6": "#008a17"}
     notes = {"Q5": ", разрешение ×0,75", "Q6": ", BF16"}
     drawn = {}
@@ -294,7 +286,6 @@ def fig_strength(results, path, stand):
         values = [100 * (fnum(r[b]) or 0) for b in bins]
         same = next((k for k, v in drawn.items() if v == values), None)
         if same:
-            # одинаковые кривые не рисуем дважды, а подписываем вместе
             for line in ax.get_lines():
                 if line.get_label().startswith(same):
                     line.set_label("%s и %s (совпадают)" % (line.get_label(), r["run"]))

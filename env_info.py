@@ -1,8 +1,3 @@
-"""Сведения о стенде и проверка возможностей устройства.
-
-Пример: python env_info.py --stand mac --probe
-Результат: results/env_<стенд>.json
-"""
 import argparse
 import json
 import os
@@ -45,7 +40,6 @@ def mac_info():
         "memory_gb": round(int(run(["sysctl", "-n", "hw.memsize"]) or 0) / 2**30, 1),
         "os": " ".join(run(["sw_vers"]).split()),
     }
-    # серийный номер и UUID из system_profiler не сохраняем
     try:
         data = json.loads(run(["system_profiler", "SPHardwareDataType", "SPDisplaysDataType", "-json"]))
         hw = data.get("SPHardwareDataType", [{}])[0]
@@ -173,7 +167,6 @@ def probe_torch(device_name):
     check(res, "channels_last_train",
           lambda: train_step(tiny().to(memory_format=torch.channels_last), channels_last=True))
     check(res, "fp16_inference", fp16_inference)
-    # torch.compile проверяется в лестнице обучения (ступень T8) с ограничением времени
     return res
 
 

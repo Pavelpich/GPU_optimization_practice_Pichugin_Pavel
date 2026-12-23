@@ -1,5 +1,4 @@
 #!/bin/bash
-# Стенд C: Google Colab, NVIDIA T4. Запускается из ноутбука colab_t4.ipynb.
 cd "$(dirname "$0")/.." || exit 1
 PY=python3
 EPOCHS="${EPOCHS:-10}"

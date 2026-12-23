@@ -1,9 +1,3 @@
-"""Профилирование шагов обучения: cProfile (где тратит время процесс Python) и torch.profiler.
-
-На CUDA torch.profiler видит и CPU, и видеокарту. На MPS он видит в основном постановку операций
-в очередь, поэтому там главный вывод делается по cProfile и по таймерам с синхронизацией.
-Пример: python profile_steps.py --stand mac --device mps
-"""
 import argparse
 import cProfile
 import csv
@@ -32,7 +26,6 @@ def configs(stand, device, results):
 
 
 def run_cprofile(label, flags, steps, out_dir, stand):
-    """Время по функциям программы (train.py, generate.py) в доле от общего времени шагов."""
     args = train.build_parser().parse_args(flags + ["--steps", "1"])
     device = torch.device(args.device)
     trainer = train.Trainer(args, device, steps + 10)

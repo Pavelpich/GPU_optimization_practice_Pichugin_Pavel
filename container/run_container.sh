@@ -1,6 +1,4 @@
 #!/bin/bash
-# Стенд B: Linux-контейнер, только CPU, 2 потока. Распознавание моделями, обученными на Mac.
-# Нужны: models/mac/<лучшая модель>/model.pt, exports/mac/<модель>/*.onnx и *.pt, data/test_x.npy, data/test_y.npy
 cd "$(dirname "$0")/.." || exit 1
 PY="${PY:-python3}"
 RESNET="${RESNET:?укажите RESNET=models/mac/<папка лучшей resnet18>}"

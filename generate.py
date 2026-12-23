@@ -1,10 +1,3 @@
-"""Генератор синтетических тестовых страниц принтера с дефектами печати.
-
-Сохранить выборку:   python generate.py --split train --workers 8
-Все выборки:         python generate.py --split all --workers 8
-Сетка примеров:      python generate.py --samples
-Сверка хешей:        python generate.py --check-hashes results/hash_ref_container.csv
-"""
 import argparse
 import csv
 import hashlib
@@ -23,7 +16,6 @@ H2 = config.IMG_H * config.DRAW_SCALE
 W2 = config.IMG_W * config.DRAW_SCALE
 PX_PER_MM = H2 / config.PAGE_H_MM
 
-# кластерная растровая матрица 4 x 4: точка растёт от центра ячейки
 DOT_MATRIX = (np.array([[12, 5, 6, 13],
                         [4, 0, 1, 7],
                         [11, 3, 2, 8],
@@ -40,7 +32,6 @@ def halftone(h, w, level):
 
 
 def put(D, y0, x0, patch):
-    """Накладывает patch на D (берётся максимум плотности), обрезая по краям листа."""
     h, w = patch.shape
     y1, x1 = min(y0 + h, D.shape[0]), min(x0 + w, D.shape[1])
     if y1 <= max(y0, 0) or x1 <= max(x0, 0):
@@ -51,10 +42,7 @@ def put(D, y0, x0, patch):
     np.maximum(region, patch[py0:py0 + (y1 - y0), px0:px0 + (x1 - x0)], out=region)
 
 
-# ---------- содержимое тестовой страницы ----------
-
 def text_line(rng, width, x_height, letter_min=2, letter_max=5):
-    """Строка «текста»: буквы-прямоугольники с просветами, слова через пробел."""
     n = width // 2 + 8
     letter_w = rng.integers(letter_min, letter_max, n)
     word_len = rng.integers(2, 10, n)
@@ -163,7 +151,6 @@ def draw_table(D, rng, x0, y, width, bottom):
 
 
 def draw_content(rng):
-    """Плотность тонера D (0 - бумага, 1 - сплошная заливка) в двойном разрешении."""
     D = np.zeros((H2, W2), np.float32)
     left = mm(rng.uniform(12, 22))
     right = W2 - mm(rng.uniform(12, 22))
@@ -188,10 +175,7 @@ def draw_content(rng):
     return D
 
 
-# ---------- дефекты печати ----------
-
 def box_blur_x(a, k):
-    """Горизонтальное размытие окном k пикселей (через накопленные суммы)."""
     if k <= 1:
         return a
     pad = k // 2
@@ -262,7 +246,6 @@ def add_vertical_lines(R, rng, t):
 
 
 def add_repeating(R, rng, t):
-    """Пятна с шагом окружности фотобарабана: 2-4 метки на барабане, 3-4 пятна в каждой вертикали."""
     D = np.zeros_like(R)
     marks = int(rng.integers(2, 5))
     for _ in range(marks):
@@ -296,8 +279,6 @@ def add_background(R, rng, t):
     return add_specks(R, rng, int(rng.integers(int(15 * t) + 3, int(70 * t) + 6)), 0.3, 0.9)
 
 
-# ---------- сканирование ----------
-
 def scan(R, rng):
     img = Image.fromarray((np.clip(R, 0, 1) * 255 + 0.5).astype(np.uint8))
     angle = math.radians(rng.uniform(-2, 2))
@@ -312,7 +293,6 @@ def scan(R, rng):
     if sigma > 0.25:
         img = img.filter(ImageFilter.GaussianBlur(sigma))
     v = np.asarray(img, dtype=np.float32) / 255.0
-    # неравномерная освещённость: наклонная плоскость и «купол»
     k_lin, k_quad = rng.uniform(0, 0.12), rng.uniform(0, 0.08)
     phi = rng.uniform(0, 2 * math.pi)
     x = np.linspace(-1.0, 1.0, W2, dtype=np.float32)[None, :]
@@ -330,7 +310,6 @@ def scan(R, rng):
 
 
 def make_page(seed, label, strength=None):
-    """Изображение uint8 IMG_H x IMG_W и сила дефекта для образца с данным seed."""
     rng = np.random.default_rng(seed)
     name = config.CLASSES[label]
     if strength is None:
@@ -360,7 +339,6 @@ def make_page(seed, label, strength=None):
 
 
 def sample(split, index):
-    """Образец index выборки split: (изображение, метка, сила, seed)."""
     seed = config.SPLIT_SEED[split] + index
     label = index % config.NUM_CLASSES
     img, strength = make_page(seed, label)

@@ -1,7 +1,3 @@
-"""Средняя мощность и энергия по файлу powermetrics (Mac) и журналу времени замеров.
-
-Пример: python power_parse.py --power results/power_mac.txt --timeline results/timeline_mac.csv --stand mac
-"""
 import argparse
 import csv
 import os
@@ -20,8 +16,6 @@ GPU_BUSY = re.compile(r"GPU HW active residency:\s+([\d.]+)%")
 
 
 def parse_powermetrics(path):
-    """Список выборок: (начало, конец, cpu_w, gpu_w, ane_w, combined_w, gpu_mhz, gpu_busy_pct),
-    время в секундах эпохи."""
     with open(path, errors="replace") as f:
         text = f.read()
     samples = []
@@ -31,7 +25,6 @@ def parse_powermetrics(path):
         block = text[m.end():matches[i + 1].start() if i + 1 < len(matches) else len(text)]
         stamp = datetime.strptime(m.group(1), "%a %b %d %H:%M:%S %Y %z").timestamp()
         elapsed = float(m.group(2)) / 1000
-        # метка времени с точностью до секунды; внутри секунды время восстанавливаем по длительностям выборок
         if clock is None or abs(clock + elapsed - stamp) > 1.5:
             clock = stamp
         else:
@@ -111,7 +104,6 @@ def main():
 
 
 def write_series(arr, path, step=10.0):
-    """Ряд по 10-секундным интервалам: частота GPU под нагрузкой, загрузка и мощность."""
     start = arr[0, 0]
     bins = ((arr[:, 1] - start) // step).astype(int)
     with open(path, "w", newline="", encoding="utf-8") as f:
@@ -128,7 +120,6 @@ def write_series(arr, path, step=10.0):
 
 
 def write_ladder(rows, runs_path, out_path):
-    """Скорость ступеней обучения, приведённая к частоте GPU в окне замера."""
     if not os.path.exists(runs_path):
         return
     with open(runs_path, encoding="utf-8") as f:

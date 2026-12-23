@@ -1,7 +1,3 @@
-"""Проверка веб-страницы: отправить N изображений тестовой выборки через /api/predict и замерить время.
-
-Пример: python app_check.py --stand container --count 200
-"""
 import argparse
 import csv
 import io

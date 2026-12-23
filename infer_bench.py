@@ -1,9 +1,3 @@
-"""Скорость и качество распознавания для разных вариантов исполнения модели.
-
-Каждый вариант запускается отдельным процессом, чтобы пик памяти считался отдельно.
-Пример: python infer_bench.py --stand mac --checkpoint models/mac/Q2_resnet18_s0/model.pt \
-            --exports exports/mac/resnet18
-"""
 import argparse
 import csv
 import json
@@ -52,8 +46,6 @@ def pad_to(x_u8, size):
     pad = np.repeat(x_u8[-1:], size - len(x_u8), axis=0)
     return np.concatenate([x_u8, pad])
 
-
-# ---------- исполнители: функция «пакет uint8 -> логиты numpy» ----------
 
 def torch_runner(variant, checkpoint, exports, name):
     parts = variant.split("_")
@@ -134,7 +126,6 @@ def ort_runner(variant, exports, name, threads):
             return session.run(None, {"image": to_input(x_u8)})[0]
         return run, info
 
-    # для CoreML EP и TensorRT EP отдельные модели с фиксированным пакетом 1 и 64
     sessions = {b: ort.InferenceSession(os.path.join(exports, "%s_fp32_b%d.onnx" % (name, b)), options,
                                         providers=providers) for b in (1, 64)}
     info["model_size_mb"] = file_size_mb(os.path.join(exports, "%s_fp32_b64.onnx" % name))
@@ -166,8 +157,6 @@ def coreml_runner(variant, exports, name):
     return run, info
 
 
-# ---------- замер одного варианта ----------
-
 def measure(args):
     torch.manual_seed(0)
     if args.threads:
@@ -191,14 +180,12 @@ def measure(args):
         memory.poll()
         return out, time.perf_counter() - t
 
-    # задержка на пакете 1
     for i in range(args.warmup):
         timed(x_test[i:i + 1])
     lat = []
     for i in range(args.iters):
         j = i % len(x_test)
         lat.append(timed(x_test[j:j + 1])[1] * 1000)
-    # пропускная способность на пакете 64: три окна не короче --window секунд
     for i in range(3):
         timed(x_test[i * 64:(i + 1) * 64])
     windows, images_total, pos = [], 0, 0
@@ -220,7 +207,6 @@ def measure(args):
         images_total += images
     end = time.time()
     energy_end = energy.read()
-    # качество на всей тестовой выборке
     logits = np.concatenate([run(x_test[i:i + 64]) for i in range(0, len(x_test), 64)])
     pred = logits.argmax(1)
     metrics = classification_metrics(y_test, pred)

@@ -1,7 +1,3 @@
-"""Модели классификации: ResNet-18 и две лёгкие сети из torchvision.
-
-Обучение с нуля (weights=None), вход 1 канал, выход 7 классов.
-"""
 import torch
 from torch import nn
 from torchvision import models as tvm

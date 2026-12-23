@@ -1,8 +1,3 @@
-"""Обучение модели и замер скорости обучения.
-
-Полное обучение: python train.py --device mps --data memory --epochs 12 --out models/q1_resnet18
-Замер скорости:  python train.py --device mps --data onthefly --steps 150 --warmup 25 --bench-out run.json
-"""
 import argparse
 import csv
 import json
@@ -23,8 +18,6 @@ import models
 BASE_LR = 1e-3
 BASE_BATCH = 64
 
-
-# ---------- устройство и память ----------
 
 def pick_device(name=None):
     if name:
@@ -50,8 +43,6 @@ def rss_peak_mb():
 
 
 class MemoryTracker:
-    """Пик памяти устройства: на MPS опрос после шагов, на CUDA счётчики torch."""
-
     def __init__(self, device):
         self.device = device
         self.peak_allocated = 0
@@ -75,8 +66,6 @@ class MemoryTracker:
 
 
 class EnergyMeter:
-    """Энергия видеокарты NVIDIA по счётчику NVML (только CUDA), в джоулях."""
-
     def __init__(self, device):
         self.handle = None
         if device.type == "cuda":
@@ -98,7 +87,6 @@ class EnergyMeter:
 
 
 def append_timeline(path, stand, kind, label, start, end, images):
-    """Строка журнала времени замеров: по нему power_parse.py считает энергию."""
     new = not os.path.exists(path)
     with open(path, "a", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
@@ -107,18 +95,11 @@ def append_timeline(path, stand, kind, label, start, end, images):
         writer.writerow([stand, kind, label, "%.3f" % start, "%.3f" % end, images])
 
 
-# ---------- данные ----------
-
 def normalize(x):
     return (x - config.PIXEL_MEAN) / config.PIXEL_STD
 
 
 class PageDataset(Dataset):
-    """Страницы генерируются на лету из тех же seed, что и сохранённые выборки.
-
-    Перевод во float, аугментация и нормализация выполняются здесь же, на CPU.
-    """
-
     def __init__(self, split="train", per_class=None, augment=True):
         self.split = split
         self.size = generate.split_size(split, per_class)
@@ -137,7 +118,6 @@ class PageDataset(Dataset):
 
 
 def rescale_images(x, scale):
-    """Уменьшение изображений uint8 со сглаживанием (для проверки пониженного разрешения)."""
     from PIL import Image
     h, w = round(config.IMG_H * scale), round(config.IMG_W * scale)
     out = np.empty((len(x), h, w), np.uint8)
@@ -156,7 +136,6 @@ def load_split(split, data_dir=config.DATA_DIR, limit=None, scale=1.0):
 
 
 def prepare_on_device(x_u8, device, augment):
-    """uint8 [B, H, W] -> нормализованный float [B, 1, H, W] на устройстве."""
     x = x_u8.to(device, non_blocking=True).unsqueeze(1).float().div_(255.0)
     if augment:
         shift = torch.randint(-4, 5, (2,)).tolist()
@@ -177,7 +156,6 @@ def onthefly_batches(args, device):
 
 
 def memory_batches(args, device, x_train, y_train):
-    """Пакеты из набора в памяти: перевод во float и аугментация на устройстве."""
     if args.data_on_device:
         x_train, y_train = x_train.to(device), y_train.to(device)
     n = len(x_train)
@@ -200,8 +178,6 @@ def memory_batches(args, device, x_train, y_train):
 def batches_per_epoch(args):
     return generate.split_size("train", args.per_class) // args.batch
 
-
-# ---------- обучение ----------
 
 def make_lr_lambda(total_steps, warmup_share=0.05):
     warmup = max(1, int(total_steps * warmup_share))
@@ -302,8 +278,6 @@ def make_batches(args, device):
     return memory_batches(args, device, x_train, y_train)
 
 
-# ---------- оценка ----------
-
 @torch.no_grad()
 def predict(model, x_u8, device, batch=256, channels_last=False):
     model.eval()
@@ -328,8 +302,6 @@ def classification_metrics(y_true, y_pred, num_classes=config.NUM_CLASSES):
             "recall": {config.CLASSES[i]: float(recall[i]) for i in range(num_classes)},
             "confusion": cm.tolist()}
 
-
-# ---------- замер скорости ----------
 
 def run_bench(args):
     device = pick_device(args.device)
@@ -386,8 +358,6 @@ def run_bench(args):
         result["j_per_1000_images"] = round((energy_end - energy_start) / images * 1000, 3)
     return result
 
-
-# ---------- полное обучение ----------
 
 def fit(args):
     device = pick_device(args.device)

@@ -1,11 +1,3 @@
-"""Лестница оптимизаций обучения (ступени T0-T9) и замер скорости.
-
-Каждая конфигурация запускается отдельным процессом train.py. Проход A идёт по ступеням
-по порядку и решает, принимается ли ступень; проход B повторяет те же конфигурации в обратном
-порядке; в конце повторно замеряются исходная (T1) и лучшая конфигурации, чтобы оценить дрейф.
-
-Пример: python bench_train.py --stand mac --gpu mps --pause 60
-"""
 import argparse
 import csv
 import json
@@ -105,7 +97,6 @@ def append_timeline(path, stand, label, result):
 
 
 def ladder(gpu):
-    """Список ступеней: (ступень, [(вариант, изменение конфигурации)])."""
     steps = [
         ("T0", [("cpu", {"device": "cpu"})]),
         ("T1", [("gpu_naive", {})]),
@@ -256,7 +247,6 @@ def main():
             result = run_config(cfg, args, label)
             append_run(runs_path, args.stand, "B", step, variant, cfg, result)
             append_timeline(timeline, args.stand, label, result)
-        # повторный замер исходной и лучшей конфигураций для оценки дрейфа
         for step, variant, cfg in executed:
             if (step == "T1") or (cfg == best and step != "T9"):
                 time.sleep(args.pause)
