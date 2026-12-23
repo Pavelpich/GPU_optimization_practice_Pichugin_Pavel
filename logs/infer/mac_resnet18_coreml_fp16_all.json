@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "model": "resnet18",
+  "variant": "coreml_fp16_all",
+  "threads": "по умолчанию",
+  "latency_p50_ms": 0.786,
+  "latency_p95_ms": 0.961,
+  "throughput_b64": 2115.9,
+  "cv_throughput": 0.0027,
+  "accuracy": 0.9645,
+  "macro_f1": 0.9654,
+  "rss_peak_mb": 789.4,
+  "window_start": 1797521442.4755058,
+  "window_end": 1797521454.52184,
+  "images_in_window": 25472,
+  "engine": "Core ML",
+  "device": "ALL (разрешён нейронный процессор)",
+  "precision": "FP16",
+  "model_size_mb": 21.34,
+  "device_mem_peak_mb": null,
+  "device_mem_reserved_mb": null,
+  "agreement_fp32": 0.9998
+}

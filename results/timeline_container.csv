@@ -1,0 +1,7 @@
+stand,kind,label,start,end,images
+container,infer,resnet18_torch_cpu_fp32,1797520035.377,1797520061.461,960
+container,infer,resnet18_ort_cpu_fp32,1797520189.668,1797520204.070,960
+container,infer,resnet18_ort_cpu_int8,1797520282.648,1797520295.055,2752
+container,infer,mobilenet_v3_small_torch_cpu_fp32,1797520952.382,1797520964.618,4864
+container,infer,mobilenet_v3_small_ort_cpu_fp32,1797520991.335,1797521003.504,8064
+container,infer,mobilenet_v3_small_ort_cpu_int8,1797521025.907,1797521038.089,5888

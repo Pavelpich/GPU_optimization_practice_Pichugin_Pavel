@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "model": "resnet18",
+  "variant": "ort_cpu_int8",
+  "threads": "по умолчанию",
+  "latency_p50_ms": 3.891,
+  "latency_p95_ms": 10.85,
+  "throughput_b64": 281.9,
+  "cv_throughput": 0.0252,
+  "accuracy": 0.9645,
+  "macro_f1": 0.9654,
+  "rss_peak_mb": 842.8,
+  "window_start": 1797521520.530518,
+  "window_end": 1797521532.961159,
+  "images_in_window": 3520,
+  "engine": "ONNX Runtime",
+  "device": "cpu",
+  "precision": "INT8",
+  "model_size_mb": 10.81,
+  "active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "device_mem_peak_mb": null,
+  "device_mem_reserved_mb": null,
+  "agreement_fp32": 0.9993
+}

@@ -1,0 +1,4 @@
+stand,model,variant,engine,device,precision,threads,latency_p50_ms,latency_p95_ms,throughput_b64,cv_throughput,accuracy,macro_f1,agreement_fp32,model_size_mb,rss_peak_mb,device_mem_peak_mb,window_start,window_end,images_in_window,gpu_energy_j,j_per_1000_images,active_providers,status,error,pass
+prelim,resnet18,torch_cpu_fp32,PyTorch eager,cpu,FP32,2,33.585,38.682,37.0,0.0082,0.9636,0.9644,1.0,42.7,1479.4,,1797505728.891872,1797505754.8304248,960,,,,ok,,A
+prelim,resnet18,ort_cpu_fp32,ONNX Runtime,cpu,FP32,2,16.962,23.229,68.5,0.0174,0.9636,0.9644,1.0,42.69,1499.4,,1797505882.8452518,1797505896.7725806,960,,,['CPUExecutionProvider'],ok,,A
+prelim,resnet18,ort_cpu_int8,ONNX Runtime,cpu,INT8,2,10.685,38.369,220.8,0.0067,0.9636,0.9645,0.9986,10.81,1170.5,,1797505978.1385112,1797505990.262807,2688,,,['CPUExecutionProvider'],ok,,A

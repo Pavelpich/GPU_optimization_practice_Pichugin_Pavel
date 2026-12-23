@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "model": "mobilenet_v3_small",
+  "variant": "torch_cpu_fp32",
+  "threads": 2,
+  "latency_p50_ms": 6.115,
+  "latency_p95_ms": 7.07,
+  "throughput_b64": 394.9,
+  "cv_throughput": 0.0591,
+  "accuracy": 0.9333,
+  "macro_f1": 0.9352,
+  "rss_peak_mb": 1099.1,
+  "window_start": 1797520952.3816125,
+  "window_end": 1797520964.6179836,
+  "images_in_window": 4864,
+  "engine": "PyTorch eager",
+  "device": "cpu",
+  "precision": "FP32",
+  "model_size_mb": 5.94,
+  "device_mem_peak_mb": null,
+  "device_mem_reserved_mb": null,
+  "agreement_fp32": 1.0
+}

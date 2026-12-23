@@ -1,0 +1,382 @@
+=== установка окружения 2026-12-17 08:32:13
+Python: /usr/local/bin/python3.13 Python 3.13.0
+Requirement already satisfied: pip in ./practice2/.venv/lib/python3.13/site-packages (24.2)
+Collecting pip
+  Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 4.7 MB/s eta 0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 24.2
+    Uninstalling pip-24.2:
+      Successfully uninstalled pip-24.2
+Successfully installed pip-26.3.1
+Collecting torch (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 1))
+  Downloading torch-2.15.0-cp313-cp313-macosx_14_0_arm64.whl.metadata (36 kB)
+Collecting torchvision (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 2))
+  Downloading torchvision-0.29.2-py3-none-macosx_14_0_arm64.whl.metadata (5.7 kB)
+Collecting onnx (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 3))
+  Downloading onnx-1.23.2-cp312-abi3-macosx_13_0_universal2.whl.metadata (8.7 kB)
+Collecting onnxscript (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 4))
+  Downloading onnxscript-0.7.2-py3-none-any.whl.metadata (13 kB)
+Collecting onnxruntime (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 5))
+  Downloading onnxruntime-1.32.0-cp313-cp313-macosx_14_0_arm64.whl.metadata (5.8 kB)
+Collecting numpy (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 6))
+  Downloading numpy-2.5.5-cp313-cp313-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Collecting pillow (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 7))
+  Downloading pillow-13.0.0-cp313-cp313-macosx_11_0_arm64.whl.metadata (9.1 kB)
+Collecting pandas (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 8))
+  Downloading pandas-3.1.2-cp313-cp313-macosx_11_0_arm64.whl.metadata (16 kB)
+Collecting matplotlib (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 9))
+  Downloading matplotlib-3.11.2-cp313-cp313-macosx_11_0_arm64.whl.metadata (80 kB)
+Collecting fastapi (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 10))
+  Downloading fastapi-0.168.1-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 11))
+  Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting python-multipart (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 12))
+  Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+Collecting jinja2 (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 13))
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting pytest (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 14))
+  Using cached pytest-9.2.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting httpx (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 15))
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting psutil (from -r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 16))
+  Downloading psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl.metadata (22 kB)
+Collecting filelock (from torch->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 1))
+  Downloading filelock-4.6.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting typing-extensions>=4.13.0 (from torch->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 1))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting setuptools>=77.0.3 (from torch->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 1))
+  Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting sympy>=1.13.3 (from torch->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 1))
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 1))
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting fsspec>=0.8.5 (from torch->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 1))
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting protobuf>=6.31.1 (from onnx->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 3))
+  Downloading protobuf-7.37.0-cp310-abi3-macosx_10_9_universal2.whl.metadata (587 bytes)
+Collecting ml_dtypes>=0.5.4 (from onnx->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 3))
+  Downloading ml_dtypes-0.7.0-cp313-cp313-macosx_10_13_universal2.whl.metadata (11 kB)
+Collecting onnx_ir<2,>=0.1.16 (from onnxscript->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 4))
+  Downloading onnx_ir-1.2.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting packaging (from onnxscript->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 4))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting flatbuffers (from onnxruntime->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 5))
+  Downloading flatbuffers-26.12.11-py3-none-any.whl.metadata (937 bytes)
+Collecting python-dateutil>=2.9.0 (from pandas->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 8))
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting contourpy>=1.0.1 (from matplotlib->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 9))
+  Downloading contourpy-1.4.0-cp313-cp313-macosx_11_0_arm64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 9))
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 9))
+  Downloading fonttools-4.69.1-cp313-cp313-macosx_10_13_universal2.whl.metadata (147 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 9))
+  Downloading kiwisolver-1.5.1-cp313-cp313-macosx_11_0_arm64.whl.metadata (5.2 kB)
+Collecting pyparsing>=3 (from matplotlib->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 9))
+  Downloading pyparsing-3.3.4-py3-none-any.whl.metadata (5.8 kB)
+Collecting starlette>=1.6.0 (from fastapi->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 10))
+  Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting anyio>=4.1.0 (from fastapi->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 10))
+  Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting pydantic>=2.9.0 (from fastapi->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 10))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 10))
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 10))
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting opentelemetry-api>=1.44.0 (from fastapi->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 10))
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting click>=7.0 (from uvicorn->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 11))
+  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting h11>=0.8 (from uvicorn->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 11))
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 13))
+  Downloading markupsafe-3.0.4-cp313-cp313-macosx_11_0_arm64.whl.metadata (2.7 kB)
+Collecting iniconfig>=2 (from pytest->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 14))
+  Using cached iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+Collecting pluggy<2,>=1.6 (from pytest->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 14))
+  Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+Collecting pygments>=2.15 (from pytest->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 14))
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting certifi (from httpx->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 15))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 15))
+  Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting idna (from httpx->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 15))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 10))
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 10))
+  Downloading pydantic_core-2.50.5-cp313-cp313-macosx_11_0_arm64.whl.metadata (6.6 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 8))
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch->-r /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/mac/requirements-mac.in (line 1))
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Downloading torch-2.15.0-cp313-cp313-macosx_14_0_arm64.whl (138.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 138.6/138.6 MB 1.3 MB/s  0:01:43
+Downloading torchvision-0.29.2-py3-none-macosx_14_0_arm64.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 2.2 MB/s  0:00:00
+Downloading onnx-1.23.2-cp312-abi3-macosx_13_0_universal2.whl (9.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 1.4 MB/s  0:00:07
+Downloading onnxscript-0.7.2-py3-none-any.whl (754 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 754.2/754.2 kB 1.6 MB/s  0:00:00
+Downloading onnx_ir-1.2.0-py3-none-any.whl (197 kB)
+Downloading onnxruntime-1.32.0-cp313-cp313-macosx_14_0_arm64.whl (22.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 22.5/22.5 MB 1.3 MB/s  0:00:17
+Downloading numpy-2.5.5-cp313-cp313-macosx_14_0_arm64.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 1.4 MB/s  0:00:04
+Downloading pillow-13.0.0-cp313-cp313-macosx_11_0_arm64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 1.4 MB/s  0:00:03
+Downloading pandas-3.1.2-cp313-cp313-macosx_11_0_arm64.whl (11.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.2/11.2 MB 1.3 MB/s  0:00:08
+Downloading matplotlib-3.11.2-cp313-cp313-macosx_11_0_arm64.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 1.3 MB/s  0:00:07
+Downloading fastapi-0.168.1-py3-none-any.whl (164 kB)
+Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl (129 kB)
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Downloading contourpy-1.4.0-cp313-cp313-macosx_11_0_arm64.whl (285 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp313-cp313-macosx_10_13_universal2.whl (3.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.8/3.8 MB 1.7 MB/s  0:00:02
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Downloading kiwisolver-1.5.1-cp313-cp313-macosx_11_0_arm64.whl (64 kB)
+Downloading markupsafe-3.0.4-cp313-cp313-macosx_11_0_arm64.whl (12 kB)
+Downloading ml_dtypes-0.7.0-cp313-cp313-macosx_10_13_universal2.whl (738 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 738.8/738.8 kB 2.6 MB/s  0:00:00
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 1.7 MB/s  0:00:01
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Downloading protobuf-7.37.0-cp310-abi3-macosx_10_9_universal2.whl (486 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp313-cp313-macosx_11_0_arm64.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 1.6 MB/s  0:00:01
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Downloading pyparsing-3.3.4-py3-none-any.whl (124 kB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 1.1 MB/s  0:00:00
+Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 1.3 MB/s  0:00:05
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 1.7 MB/s  0:00:00
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading filelock-4.6.1-py3-none-any.whl (250 kB)
+Downloading flatbuffers-26.12.11-py3-none-any.whl (30 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: mpmath, flatbuffers, tzdata, typing-extensions, sympy, setuptools, python-multipart, pyparsing, pygments, psutil, protobuf, pluggy, pillow, packaging, numpy, networkx, MarkupSafe, kiwisolver, iniconfig, idna, h11, fsspec, fonttools, filelock, cycler, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, python-dateutil, pytest, pydantic-core, opentelemetry-api, onnxruntime, ml_dtypes, jinja2, httpcore, contourpy, anyio, torch, starlette, pydantic, pandas, onnx, matplotlib, httpx, torchvision, onnx_ir, fastapi, onnxscript
+
+Successfully installed MarkupSafe-3.0.4 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 contourpy-1.4.0 cycler-0.12.1 fastapi-0.168.1 filelock-4.6.1 flatbuffers-26.12.11 fonttools-4.69.1 fsspec-2026.9.0 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 iniconfig-2.3.1 jinja2-3.1.6 kiwisolver-1.5.1 matplotlib-3.11.2 ml_dtypes-0.7.0 mpmath-1.3.0 networkx-3.7 numpy-2.5.5 onnx-1.23.2 onnx_ir-1.2.0 onnxruntime-1.32.0 onnxscript-0.7.2 opentelemetry-api-1.46.1 packaging-26.4 pandas-3.1.2 pillow-13.0.0 pluggy-1.7.0 protobuf-7.37.0 psutil-7.2.2 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pyparsing-3.3.4 pytest-9.2.0 python-dateutil-4.0.0 python-multipart-0.0.34 setuptools-84.2.1 starlette-1.10.0 sympy-1.14.0 torch-2.15.0 torchvision-0.29.2 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 uvicorn-0.58.0
+Collecting coremltools
+  Downloading coremltools-9.0-cp313-none-macosx_11_0_arm64.whl.metadata (2.7 kB)
+Requirement already satisfied: numpy>=1.14.5 in ./practice2/.venv/lib/python3.13/site-packages (from coremltools) (2.5.5)
+Requirement already satisfied: protobuf>=3.1.0 in ./practice2/.venv/lib/python3.13/site-packages (from coremltools) (7.37.0)
+Requirement already satisfied: sympy in ./practice2/.venv/lib/python3.13/site-packages (from coremltools) (1.14.0)
+Collecting tqdm (from coremltools)
+  Downloading tqdm-4.70.2-py3-none-any.whl.metadata (57 kB)
+Requirement already satisfied: packaging in ./practice2/.venv/lib/python3.13/site-packages (from coremltools) (26.4)
+Collecting attrs>=21.3.0 (from coremltools)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting cattrs (from coremltools)
+  Downloading cattrs-26.2.1-py3-none-any.whl.metadata (8.5 kB)
+Collecting pyaml (from coremltools)
+  Downloading pyaml-26.7.0-py3-none-any.whl.metadata (12 kB)
+Requirement already satisfied: typing-extensions>=4.14.0 in ./practice2/.venv/lib/python3.13/site-packages (from cattrs->coremltools) (4.16.0)
+Collecting PyYAML (from pyaml->coremltools)
+  Downloading pyyaml-6.0.5-cp313-cp313-macosx_11_0_arm64.whl.metadata (2.3 kB)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./practice2/.venv/lib/python3.13/site-packages (from sympy->coremltools) (1.3.0)
+Downloading coremltools-9.0-cp313-none-macosx_11_0_arm64.whl (2.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 5.5 MB/s  0:00:00
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+Downloading cattrs-26.2.1-py3-none-any.whl (74 kB)
+Downloading pyaml-26.7.0-py3-none-any.whl (27 kB)
+Downloading pyyaml-6.0.5-cp313-cp313-macosx_11_0_arm64.whl (180 kB)
+Downloading tqdm-4.70.2-py3-none-any.whl (80 kB)
+Installing collected packages: tqdm, PyYAML, attrs, pyaml, cattrs, coremltools
+
+Successfully installed PyYAML-6.0.5 attrs-26.1.0 cattrs-26.2.1 coremltools-9.0 pyaml-26.7.0 tqdm-4.70.2
+Torch version 2.15.0 has not been tested with coremltools. You may run into unexpected errors. Torch 2.7.0 is the most recent version that has been tested.
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/17 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  94%|█████████▍| 16/17 [00:00<00:00, 4265.48 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 4789.11 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:00<00:00, 5311.72 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 12489.24 passes/s]
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/5 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  80%|████████  | 4/5 [00:00<00:00, 3597.17 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 8456.26 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:00<00:00, 6290.60 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 13259.13 passes/s]
+{
+  "stand": "mac",
+  "created": "2026-12-17T08:35:36",
+  "platform": "macOS-15.7.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "hardware": {
+    "cpu": "Apple M4",
+    "cpu_cores": 10,
+    "cpu_performance_cores": "4",
+    "cpu_efficiency_cores": "6",
+    "memory_gb": 16.0,
+    "os": "ProductName: macOS ProductVersion: 15.7.1 BuildVersion: 24G231",
+    "model": "MacBook Air",
+    "model_id": "Mac16,13",
+    "chip": "Apple M4",
+    "processors": "proc 10:4:6",
+    "gpu": "Apple M4",
+    "gpu_cores": "10",
+    "metal": "spdisplays_metal3",
+    "power_source": "AC",
+    "low_power_mode": "0"
+  },
+  "packages": {
+    "python": "3.13.0",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "onnxscript": "0.7.2",
+    "coremltools": "9.0",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "fastapi": "0.168.1",
+    "psutil": "7.2.2"
+  },
+  "torch": {
+    "torch": "2.15.0",
+    "num_threads": 4,
+    "mps_built": true,
+    "mps_available": true,
+    "cuda_available": false,
+    "mps_recommended_max_memory_gb": 10.67
+  },
+  "probe_mps": {
+    "autocast_available": {
+      "status": "ok",
+      "value": true,
+      "sec": 0.0
+    },
+    "fp32_train": {
+      "status": "ok",
+      "value": 1.8769,
+      "sec": 2.72
+    },
+    "fp16_autocast_train": {
+      "status": "ok",
+      "value": 2.0358,
+      "sec": 0.61
+    },
+    "bf16_autocast_train": {
+      "status": "ok",
+      "value": 1.9756,
+      "sec": 0.6
+    },
+    "fp16_grad_scaler": {
+      "status": "ok",
+      "value": 1.8915,
+      "sec": 0.03
+    },
+    "channels_last_train": {
+      "status": "ok",
+      "value": 2.0899,
+      "sec": 0.5
+    },
+    "fp16_inference": {
+      "status": "ok",
+      "value": 10.6552,
+      "sec": 0.16
+    }
+  },
+  "probe_cpu": {
+    "autocast_available": {
+      "status": "ok",
+      "value": true,
+      "sec": 0.0
+    },
+    "fp32_train": {
+      "status": "ok",
+      "value": 1.9756,
+      "sec": 0.01
+    },
+    "fp16_autocast_train": {
+      "status": "ok",
+      "value": 1.9166,
+      "sec": 0.0
+    },
+    "bf16_autocast_train": {
+      "status": "ok",
+      "value": 1.96,
+      "sec": 0.0
+    },
+    "fp16_grad_scaler": {
+      "status": "ok",
+      "value": 1.8711,
+      "sec": 0.0
+    },
+    "channels_last_train": {
+      "status": "ok",
+      "value": 2.0122,
+      "sec": 0.0
+    },
+    "fp16_inference": {
+      "status": "ok",
+      "value": -5.6782,
+      "sec": 0.0
+    }
+  },
+  "onnxruntime": {
+    "providers": [
+      "CoreMLExecutionProvider",
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "coreml": {
+    "version": "9.0",
+    "import_warnings": [],
+    "convert_traced": {
+      "status": "ok",
+      "value": [
+        "var_24"
+      ],
+      "warnings": [
+        "`torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+        "`torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+        "`torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`."
+      ],
+      "sec": 0.23
+    },
+    "convert_exported": {
+      "status": "ok",
+      "value": [
+        "linear"
+      ],
+      "warnings": [
+        "Function _TORCH_OPS_REGISTRY.__contains__ is deprecated and will be removed in 7.2.; Please use coremltools.converters.mil.frontend.torch.register_torch_op",
+        "Function _TORCH_OPS_REGISTRY.__contains__ is deprecated and will be removed in 7.2.; Please use coremltools.converters.mil.frontend.torch.register_torch_op",
+        "Function _TORCH_OPS_REGISTRY.__contains__ is deprecated and will be removed in 7.2.; Please use coremltools.converters.mil.frontend.torch.register_torch_op"
+      ],
+      "sec": 0.3
+    }
+  }
+}
+сохранено: results/env_mac.json
+=== готово 2026-12-17 08:35:51

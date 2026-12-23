@@ -1,0 +1,55 @@
+/Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/_dynamo/guards.py:1586: RuntimeWarning: Guards may run slower on Python 3.13.0. Consider upgrading to Python 3.13.1+.
+  warnings.warn(
+{
+  "status": "ok",
+  "device": "mps",
+  "model": "resnet18",
+  "data": "onthefly",
+  "workers": 2,
+  "batch": 64,
+  "amp": "off",
+  "channels_last": false,
+  "compile": true,
+  "sync_every_step": true,
+  "data_on_device": false,
+  "cudnn_benchmark": false,
+  "lr": 0.001,
+  "scaler": "нет",
+  "warmup": 25,
+  "steps": 150,
+  "windows": [
+    {
+      "seconds": 25.292898166982923,
+      "images": 3200,
+      "images_per_sec": 126.51772758003848,
+      "ms_per_step": 505.85796333965845,
+      "data_wait_share": 0.004849238511265391
+    },
+    {
+      "seconds": 27.932872125005815,
+      "images": 3200,
+      "images_per_sec": 114.56036406422112,
+      "ms_per_step": 558.6574425001163,
+      "data_wait_share": 0.0051542932101295074
+    },
+    {
+      "seconds": 36.49325533400406,
+      "images": 3200,
+      "images_per_sec": 87.68743623203905,
+      "ms_per_step": 729.8651066800812,
+      "data_wait_share": 0.006156241392791053
+    }
+  ],
+  "images_per_sec": 114.56036406422112,
+  "ms_per_step": 558.6574425001163,
+  "data_wait_share": 0.0051542932101295074,
+  "window_start": 1797496426.9080262,
+  "window_end": 1797496516.625996,
+  "last_loss": 1.0699325799942017,
+  "rss_peak_mb": 687.6,
+  "device_mem_peak_mb": 184.5,
+  "device_mem_reserved_mb": 3500.2,
+  "skipped_steps": 0,
+  "nonfinite_loss": 0,
+  "grad_scale": null
+}

@@ -1,0 +1,53 @@
+{
+  "status": "ok",
+  "device": "mps",
+  "model": "resnet18",
+  "data": "onthefly",
+  "workers": 2,
+  "batch": 64,
+  "amp": "off",
+  "channels_last": false,
+  "compile": false,
+  "sync_every_step": true,
+  "data_on_device": false,
+  "cudnn_benchmark": false,
+  "lr": 0.001,
+  "scaler": "нет",
+  "warmup": 25,
+  "steps": 150,
+  "windows": [
+    {
+      "seconds": 28.43608966699685,
+      "images": 3200,
+      "images_per_sec": 112.53305350608545,
+      "ms_per_step": 568.721793339937,
+      "data_wait_share": 0.0064668393954385025
+    },
+    {
+      "seconds": 33.60754100000486,
+      "images": 3200,
+      "images_per_sec": 95.2167253176761,
+      "ms_per_step": 672.1508200000972,
+      "data_wait_share": 0.05867878973325651
+    },
+    {
+      "seconds": 37.289141165994806,
+      "images": 3200,
+      "images_per_sec": 85.81586756731703,
+      "ms_per_step": 745.7828233198961,
+      "data_wait_share": 0.036771813187741906
+    }
+  ],
+  "images_per_sec": 95.2167253176761,
+  "ms_per_step": 672.1508200000972,
+  "data_wait_share": 0.036771813187741906,
+  "window_start": 1797500196.346074,
+  "window_end": 1797500295.679633,
+  "last_loss": 1.0740675926208496,
+  "rss_peak_mb": 525.5,
+  "device_mem_peak_mb": 184.5,
+  "device_mem_reserved_mb": 2344.2,
+  "skipped_steps": 0,
+  "nonfinite_loss": 0,
+  "grad_scale": null
+}

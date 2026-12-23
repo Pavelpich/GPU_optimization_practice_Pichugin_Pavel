@@ -1,0 +1,15 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                              aten::_local_scalar_dense        92.23%       12.603s        92.23%       12.603s      10.002ms          1260  
+                                aten::native_batch_norm         1.58%     215.214ms         1.60%     218.772ms     546.931us           400  
+                       aten::native_batch_norm_backward         0.98%     134.513ms         1.00%     136.829ms     342.074us           400  
+                                            aten::copy_         0.96%     131.523ms         0.97%     131.993ms      20.496us          6440  
+                         aten::mps_convolution_backward         0.84%     114.884ms         0.87%     118.302ms     295.754us           400  
+                                 aten::_mps_convolution         0.50%      67.715ms         0.52%      70.464ms     176.160us           400  
+                                             aten::add_         0.46%      63.060ms         0.54%      74.051ms      16.529us          4480  
+enumerate(DataLoader)#_MultiProcessingDataLoaderIter...         0.37%      50.466ms         0.37%      50.998ms       2.550ms            20  
+                              Optimizer.step#AdamW.step         0.34%      46.542ms         0.92%     125.941ms       6.297ms            20  
+                               aten::threshold_backward         0.31%      41.991ms         0.31%      41.991ms     123.503us           340  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 13.664s

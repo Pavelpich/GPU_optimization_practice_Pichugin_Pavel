@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "model": "mobilenet_v3_small",
+  "variant": "coreml_fp16_all",
+  "threads": "по умолчанию",
+  "latency_p50_ms": 0.312,
+  "latency_p95_ms": 0.408,
+  "throughput_b64": 7144.5,
+  "cv_throughput": 0.051,
+  "accuracy": 0.9331,
+  "macro_f1": 0.935,
+  "rss_peak_mb": 720.8,
+  "window_start": 1797521424.9851148,
+  "window_end": 1797521437.0020192,
+  "images_in_window": 83712,
+  "engine": "Core ML",
+  "device": "ALL (разрешён нейронный процессор)",
+  "precision": "FP16",
+  "model_size_mb": 3.0,
+  "device_mem_peak_mb": null,
+  "device_mem_reserved_mb": null,
+  "agreement_fp32": 0.9995
+}

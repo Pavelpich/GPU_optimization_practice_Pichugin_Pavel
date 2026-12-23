@@ -1,0 +1,46 @@
+stand,test,config,metric,value,unit,status,note
+mac,variance,T0 cpu,cv_windows,0.0876,,ok,коэффициент вариации по окнам обоих проходов
+mac,variance,T0 cpu,cv_runs,0.0777,,ok,между проходами A и B
+mac,variance,T1 gpu_naive,cv_windows,0.1776,,ok,коэффициент вариации по окнам обоих проходов
+mac,variance,T1 gpu_naive,cv_runs,0.1914,,ok,между проходами A и B
+mac,variance,T2 workers=2,cv_windows,0.1598,,ok,коэффициент вариации по окнам обоих проходов
+mac,variance,T2 workers=2,cv_runs,0.1585,,ok,между проходами A и B
+mac,variance,T9 efficientnet_b0,cv_windows,0.0753,,ok,коэффициент вариации по окнам обоих проходов
+mac,variance,T9 efficientnet_b0,cv_runs,0.0042,,ok,между проходами A и B
+mac,variance,T9 mobilenet_v3_small,cv_windows,0.0945,,ok,коэффициент вариации по окнам обоих проходов
+mac,variance,T9 mobilenet_v3_small,cv_runs,0.0117,,ok,между проходами A и B
+mac,drift,T1 gpu_naive,end_vs_start,0.754,доля,ok,повторный замер в конце относительно прохода A
+mac,drift,T2 workers=2,end_vs_start,0.748,доля,ok,повторный замер в конце относительно прохода A
+mac,generator,один seed дважды,same_hash,20 из 20,,ok,
+mac,generator,эталон контейнера,same_hash,150 из 150,,ok,хеши первых образцов совпали с контейнером
+mac,amp,"Q6, amp=bf16, batch=64",skipped_steps,0,шагов,ok,пропущено GradScaler
+mac,amp,"Q6, amp=bf16, batch=64",nonfinite_loss,0,шагов,ok,NaN или inf в потерях
+mac,amp,"Q6, amp=bf16, batch=64",loss_curve_mean_abs_diff,0.0079,,ok,средняя разница с кривой Q1 FP32 по доле обучения
+mac,amp,"Q6, amp=bf16, batch=64",final_loss,0.3515,,ok,Q1 FP32: 0.3527
+mac,amp,"Q6, amp=bf16, batch=64",accuracy_vs_q1,-0.0005,,ok,"разность точности с Q1, seed 0"
+mac,long_infer,"resnet18, mps, FP16, пакет 64",minute_01,578.1,изобр./с,ok,
+mac,long_infer,"resnet18, mps, FP16, пакет 64",minute_02,371.2,изобр./с,ok,
+mac,long_infer,"resnet18, mps, FP16, пакет 64",minute_03,326.4,изобр./с,ok,
+mac,long_infer,"resnet18, mps, FP16, пакет 64",minute_04,328.5,изобр./с,ok,
+mac,long_infer,"resnet18, mps, FP16, пакет 64",minute_05,320.0,изобр./с,ok,
+mac,long_infer,"resnet18, mps, FP16, пакет 64",minute_06,311.5,изобр./с,ok,
+mac,long_infer,"resnet18, mps, FP16, пакет 64",minute_07,308.3,изобр./с,ok,
+mac,long_infer,"resnet18, mps, FP16, пакет 64",minute_08,313.6,изобр./с,ok,
+mac,long_infer,"resnet18, mps, FP16, пакет 64",minute_09,316.8,изобр./с,ok,
+mac,long_infer,"resnet18, mps, FP16, пакет 64",minute_10,317.9,изобр./с,ok,
+mac,long_infer,"resnet18, mps, FP16, пакет 64",last_vs_first,0.55,доля,ok,скорость в последнюю минуту относительно первой
+mac,long_train,"batch=64, amp=off, channels_last=False",minute_01,106.7,изобр./с,ok,
+mac,long_train,"batch=64, amp=off, channels_last=False",minute_02,74.7,изобр./с,ok,
+mac,long_train,"batch=64, amp=off, channels_last=False",minute_03,64.0,изобр./с,ok,
+mac,long_train,"batch=64, amp=off, channels_last=False",minute_04,64.0,изобр./с,ok,
+mac,long_train,"batch=64, amp=off, channels_last=False",minute_05,74.7,изобр./с,ok,
+mac,long_train,"batch=64, amp=off, channels_last=False",minute_06,64.0,изобр./с,ok,
+mac,long_train,"batch=64, amp=off, channels_last=False",minute_07,64.0,изобр./с,ok,
+mac,long_train,"batch=64, amp=off, channels_last=False",minute_08,64.0,изобр./с,ok,
+mac,long_train,"batch=64, amp=off, channels_last=False",minute_09,64.0,изобр./с,ok,
+mac,long_train,"batch=64, amp=off, channels_last=False",minute_10,74.7,изобр./с,ok,
+mac,long_train,"batch=64, amp=off, channels_last=False",last_vs_first,0.7,доля,ok,скорость в последнюю минуту относительно первой
+mac,memory,"batch=64, amp=off, channels_last=False",device_mem_growth_2000,0.0,МБ,ok,с 100 по 600 пакет
+mac,memory,"batch=64, amp=off, channels_last=False",rss_growth_2000,-9.4,МБ,ok,с 100 по 600 пакет
+mac,memory,"batch=64, amp=off, channels_last=False",batches_total,600,пакетов,ok,
+mac,max_batch,amp=off,max_batch_ok,,изобр.,ok,ошибка на пакете 64: RuntimeError: invalid low watermark ratio 1.4; PYTORCH_MPS_HIGH_WATERMARK_RATIO=1.0

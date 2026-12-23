@@ -1,0 +1,123 @@
+{
+  "best": {
+    "model": "resnet18",
+    "data": "onthefly",
+    "workers": 4,
+    "batch": 64,
+    "amp": "off",
+    "channels_last": false,
+    "compile": false,
+    "sync_every_step": true,
+    "data_on_device": false,
+    "cudnn_benchmark": false,
+    "device": "mps"
+  },
+  "rule": "проход B: T2 workers=4, 112.2 изобр./с",
+  "runs": [
+    [
+      "Q1",
+      "resnet18",
+      0,
+      {
+        "amp": "off",
+        "channels_last": false,
+        "compile": false,
+        "batch": 64,
+        "data_on_device": false,
+        "sync_every_step": true
+      }
+    ],
+    [
+      "Q2",
+      "resnet18",
+      0,
+      {
+        "amp": "off",
+        "channels_last": false,
+        "compile": false,
+        "batch": 64,
+        "data_on_device": false,
+        "sync_every_step": false
+      }
+    ],
+    [
+      "Q1",
+      "resnet18",
+      1,
+      {
+        "amp": "off",
+        "channels_last": false,
+        "compile": false,
+        "batch": 64,
+        "data_on_device": false,
+        "sync_every_step": true
+      }
+    ],
+    [
+      "Q2",
+      "resnet18",
+      1,
+      {
+        "amp": "off",
+        "channels_last": false,
+        "compile": false,
+        "batch": 64,
+        "data_on_device": false,
+        "sync_every_step": false
+      }
+    ],
+    [
+      "Q3",
+      "mobilenet_v3_small",
+      0,
+      {
+        "amp": "off",
+        "channels_last": false,
+        "compile": false,
+        "batch": 64,
+        "data_on_device": false,
+        "sync_every_step": false
+      }
+    ],
+    [
+      "Q4",
+      "efficientnet_b0",
+      0,
+      {
+        "amp": "off",
+        "channels_last": false,
+        "compile": false,
+        "batch": 64,
+        "data_on_device": false,
+        "sync_every_step": false
+      }
+    ],
+    [
+      "Q5",
+      "resnet18",
+      0,
+      {
+        "amp": "off",
+        "channels_last": false,
+        "compile": false,
+        "batch": 64,
+        "data_on_device": false,
+        "sync_every_step": false,
+        "input_scale": 0.75
+      }
+    ],
+    [
+      "Q6",
+      "resnet18",
+      0,
+      {
+        "amp": "bf16",
+        "channels_last": false,
+        "compile": false,
+        "batch": 64,
+        "data_on_device": false,
+        "sync_every_step": false
+      }
+    ]
+  ]
+}

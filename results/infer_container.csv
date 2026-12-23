@@ -1,0 +1,7 @@
+stand,model,variant,engine,device,precision,threads,latency_p50_ms,latency_p95_ms,throughput_b64,cv_throughput,accuracy,macro_f1,agreement_fp32,model_size_mb,rss_peak_mb,device_mem_peak_mb,window_start,window_end,images_in_window,gpu_energy_j,j_per_1000_images,active_providers,status,error,pass
+container,resnet18,torch_cpu_fp32,PyTorch eager,cpu,FP32,2,33.325,37.355,36.4,0.0583,0.9643,0.9652,1.0,42.7,1477.7,,1797520035.3772488,1797520061.4606326,960,,,,ok,,A
+container,resnet18,ort_cpu_fp32,ONNX Runtime,cpu,FP32,2,18.617,22.004,67.1,0.0296,0.9643,0.9652,1.0,42.69,1511.2,,1797520189.668179,1797520204.0697813,960,,,['CPUExecutionProvider'],ok,,A
+container,resnet18,ort_cpu_int8,ONNX Runtime,cpu,INT8,2,8.506,36.701,219.6,0.0398,0.9645,0.9654,0.9993,10.81,1169.9,,1797520282.6484096,1797520295.0546496,2752,,,['CPUExecutionProvider'],ok,,A
+container,mobilenet_v3_small,torch_cpu_fp32,PyTorch eager,cpu,FP32,2,6.115,7.07,394.9,0.0591,0.9333,0.9352,1.0,5.94,1099.1,,1797520952.3816125,1797520964.6179836,4864,,,,ok,,A
+container,mobilenet_v3_small,ort_cpu_fp32,ONNX Runtime,cpu,FP32,2,5.496,32.0,665.1,0.0058,0.9333,0.9352,1.0,6.08,1218.2,,1797520991.3347428,1797521003.5044575,8064,,,['CPUExecutionProvider'],ok,,A
+container,mobilenet_v3_small,ort_cpu_int8,ONNX Runtime,cpu,INT8,2,5.647,32.487,489.9,0.0797,0.9262,0.9279,0.9779,1.72,1160.6,,1797521025.9069965,1797521038.0892513,5888,,,['CPUExecutionProvider'],ok,,A

@@ -1,0 +1,16 @@
+torch
+torchvision
+onnx
+onnxscript
+onnxruntime
+numpy
+pillow
+pandas
+matplotlib
+fastapi
+uvicorn
+python-multipart
+jinja2
+pytest
+httpx
+psutil

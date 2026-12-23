@@ -1,0 +1,34 @@
+{
+  "best": {
+    "model": "resnet18",
+    "data": "onthefly",
+    "workers": 2,
+    "batch": 64,
+    "amp": "off",
+    "channels_last": false,
+    "compile": false,
+    "sync_every_step": true,
+    "data_on_device": false,
+    "cudnn_benchmark": false,
+    "device": "mps"
+  },
+  "best_images_per_sec": 131.08599928739318,
+  "decisions": {
+    "T0|cpu": "справочно",
+    "T1|gpu_naive": "принята",
+    "T2|workers=2": "принята",
+    "T2|workers=4": "не принята",
+    "T2|workers=8": "не принята",
+    "T3|memory": "не принята",
+    "T3|memory_on_device": "не принята",
+    "T4|no_sync": "не принята",
+    "T5|amp_bf16": "не принята",
+    "T5|amp_fp16": "не принята",
+    "T6|channels_last": "не принята",
+    "T7|batch=128": "не принята",
+    "T7|batch=256": "не принята",
+    "T8|compile": "не принята",
+    "T9|mobilenet_v3_small": "справочно",
+    "T9|efficientnet_b0": "справочно"
+  }
+}

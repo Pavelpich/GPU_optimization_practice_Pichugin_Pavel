@@ -1,0 +1,4 @@
+stand,kind,label,start,end,images
+prelim,infer,resnet18_torch_cpu_fp32,1797505728.892,1797505754.830,960
+prelim,infer,resnet18_ort_cpu_fp32,1797505882.845,1797505896.773,960
+prelim,infer,resnet18_ort_cpu_int8,1797505978.139,1797505990.263,2688

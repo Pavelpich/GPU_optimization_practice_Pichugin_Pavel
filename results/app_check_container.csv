@@ -1,0 +1,2 @@
+stand,model,threads,rss_peak_mb,requests,accuracy,request_ms_p50,request_ms_p95,model_ms_p50,html_page_ok
+container,resnet18_int8.onnx,2,146.3,200,0.955,8.4,11.05,5.67,1

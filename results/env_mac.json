@@ -1,0 +1,155 @@
+{
+  "stand": "mac",
+  "created": "2026-12-17T08:41:35",
+  "platform": "macOS-15.7.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "hardware": {
+    "cpu": "Apple M4",
+    "cpu_cores": 10,
+    "cpu_performance_cores": "4",
+    "cpu_efficiency_cores": "6",
+    "memory_gb": 16.0,
+    "os": "ProductName: macOS ProductVersion: 15.7.1 BuildVersion: 24G231",
+    "model": "MacBook Air",
+    "model_id": "Mac16,13",
+    "chip": "Apple M4",
+    "processors": "proc 10:4:6",
+    "gpu": "Apple M4",
+    "gpu_cores": "10",
+    "metal": "spdisplays_metal3",
+    "power_source": "AC",
+    "low_power_mode": "0"
+  },
+  "packages": {
+    "python": "3.13.0",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "onnxscript": "0.7.2",
+    "coremltools": "9.0",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "fastapi": "0.168.1",
+    "psutil": "7.2.2"
+  },
+  "torch": {
+    "torch": "2.15.0",
+    "num_threads": 4,
+    "mps_built": true,
+    "mps_available": true,
+    "cuda_available": false,
+    "mps_recommended_max_memory_gb": 10.67
+  },
+  "probe_mps": {
+    "autocast_available": {
+      "status": "ok",
+      "value": true,
+      "sec": 0.0
+    },
+    "fp32_train": {
+      "status": "ok",
+      "value": 1.9632,
+      "sec": 0.63
+    },
+    "fp16_autocast_train": {
+      "status": "ok",
+      "value": 1.9155,
+      "sec": 0.13
+    },
+    "bf16_autocast_train": {
+      "status": "ok",
+      "value": 1.9062,
+      "sec": 0.04
+    },
+    "fp16_grad_scaler": {
+      "status": "ok",
+      "value": 1.9661,
+      "sec": 0.01
+    },
+    "channels_last_train": {
+      "status": "ok",
+      "value": 1.9004,
+      "sec": 0.04
+    },
+    "fp16_inference": {
+      "status": "ok",
+      "value": 0.6204,
+      "sec": 0.01
+    }
+  },
+  "probe_cpu": {
+    "autocast_available": {
+      "status": "ok",
+      "value": true,
+      "sec": 0.0
+    },
+    "fp32_train": {
+      "status": "ok",
+      "value": 1.7632,
+      "sec": 0.01
+    },
+    "fp16_autocast_train": {
+      "status": "ok",
+      "value": 1.8257,
+      "sec": 0.0
+    },
+    "bf16_autocast_train": {
+      "status": "ok",
+      "value": 1.9809,
+      "sec": 0.0
+    },
+    "fp16_grad_scaler": {
+      "status": "ok",
+      "value": 1.9538,
+      "sec": 0.0
+    },
+    "channels_last_train": {
+      "status": "ok",
+      "value": 2.0131,
+      "sec": 0.0
+    },
+    "fp16_inference": {
+      "status": "ok",
+      "value": 6.3981,
+      "sec": 0.0
+    }
+  },
+  "onnxruntime": {
+    "providers": [
+      "CoreMLExecutionProvider",
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "coreml": {
+    "version": "9.0",
+    "import_warnings": [],
+    "convert_traced": {
+      "status": "ok",
+      "value": [
+        "var_24"
+      ],
+      "warnings": [
+        "`torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+        "`torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+        "`torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`."
+      ],
+      "sec": 0.22
+    },
+    "convert_exported": {
+      "status": "ok",
+      "value": [
+        "linear"
+      ],
+      "warnings": [
+        "Function _TORCH_OPS_REGISTRY.__contains__ is deprecated and will be removed in 7.2.; Please use coremltools.converters.mil.frontend.torch.register_torch_op",
+        "Function _TORCH_OPS_REGISTRY.__contains__ is deprecated and will be removed in 7.2.; Please use coremltools.converters.mil.frontend.torch.register_torch_op",
+        "Function _TORCH_OPS_REGISTRY.__contains__ is deprecated and will be removed in 7.2.; Please use coremltools.converters.mil.frontend.torch.register_torch_op"
+      ],
+      "sec": 0.32
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "model": "mobilenet_v3_small",
+  "variant": "ort_cpu_int8",
+  "threads": 2,
+  "latency_p50_ms": 5.647,
+  "latency_p95_ms": 32.487,
+  "throughput_b64": 489.9,
+  "cv_throughput": 0.0797,
+  "accuracy": 0.9262,
+  "macro_f1": 0.9279,
+  "rss_peak_mb": 1160.6,
+  "window_start": 1797521025.9069965,
+  "window_end": 1797521038.0892513,
+  "images_in_window": 5888,
+  "engine": "ONNX Runtime",
+  "device": "cpu",
+  "precision": "INT8",
+  "model_size_mb": 1.72,
+  "active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "device_mem_peak_mb": null,
+  "device_mem_reserved_mb": null,
+  "agreement_fp32": 0.9779
+}

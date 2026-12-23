@@ -1,0 +1,27 @@
+{
+  "status": "ok",
+  "model": "resnet18",
+  "variant": "ort_coreml_ep",
+  "threads": "по умолчанию",
+  "latency_p50_ms": 2.404,
+  "latency_p95_ms": 4.598,
+  "throughput_b64": 519.0,
+  "cv_throughput": 0.0289,
+  "accuracy": 0.9643,
+  "macro_f1": 0.9652,
+  "rss_peak_mb": 797.5,
+  "window_start": 1797520633.4385478,
+  "window_end": 1797520645.631844,
+  "images_in_window": 6272,
+  "engine": "ONNX Runtime, CoreML EP",
+  "device": "coreml (ALL)",
+  "precision": "FP32",
+  "model_size_mb": 42.69,
+  "active_providers": [
+    "CoreMLExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "device_mem_peak_mb": null,
+  "device_mem_reserved_mb": null,
+  "agreement_fp32": 1.0
+}

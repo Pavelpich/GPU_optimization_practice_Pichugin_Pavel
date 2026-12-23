@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "model": "resnet18",
+  "variant": "torch_mps_fp16",
+  "threads": "по умолчанию",
+  "latency_p50_ms": 3.934,
+  "latency_p95_ms": 7.157,
+  "throughput_b64": 571.6,
+  "cv_throughput": 0.0141,
+  "accuracy": 0.9645,
+  "macro_f1": 0.9654,
+  "rss_peak_mb": 789.6,
+  "window_start": 1797521612.2223759,
+  "window_end": 1797521624.313447,
+  "images_in_window": 6848,
+  "engine": "PyTorch eager",
+  "device": "mps",
+  "precision": "FP16",
+  "model_size_mb": 21.37,
+  "device_mem_peak_mb": 21.3,
+  "device_mem_reserved_mb": 1070.7,
+  "agreement_fp32": 0.9998
+}

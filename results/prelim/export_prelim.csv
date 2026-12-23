@@ -1,0 +1,7 @@
+stand,model,format,file,size_mb,method,status,note
+prelim,resnet18,torch_fp32,exports/prelim/resnet18/resnet18_fp32.pt,42.7,,ok,
+prelim,resnet18,torch_fp16,exports/prelim/resnet18/resnet18_fp16.pt,21.37,,ok,
+prelim,resnet18,onnx_fp32,exports/prelim/resnet18/resnet18_fp32.onnx,42.69,"torch.export, opset 18",ok,"макс. расхождение с PyTorch 3.58e-06, совпадение классов 1.000"
+prelim,resnet18,onnx_fp32_b1,exports/prelim/resnet18/resnet18_fp32_b1.onnx,42.69,"torch.export, opset 18",ok,фиксированный пакет
+prelim,resnet18,onnx_fp32_b64,exports/prelim/resnet18/resnet18_fp32_b64.onnx,42.69,"torch.export, opset 18",ok,фиксированный пакет
+prelim,resnet18,onnx_int8,exports/prelim/resnet18/resnet18_int8.onnx,10.81,"QDQ, по каналам, MinMax, калибровка 400 изобр.",ok,19.8 с

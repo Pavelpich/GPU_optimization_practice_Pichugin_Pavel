@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "model": "mobilenet_v3_small",
+  "variant": "ort_cpu_int8",
+  "threads": "по умолчанию",
+  "latency_p50_ms": 2.003,
+  "latency_p95_ms": 2.256,
+  "throughput_b64": 1006.3,
+  "cv_throughput": 0.0751,
+  "accuracy": 0.9262,
+  "macro_f1": 0.9279,
+  "rss_peak_mb": 818.9,
+  "window_start": 1797521344.7616372,
+  "window_end": 1797521356.879853,
+  "images_in_window": 11904,
+  "engine": "ONNX Runtime",
+  "device": "cpu",
+  "precision": "INT8",
+  "model_size_mb": 1.72,
+  "active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "device_mem_peak_mb": null,
+  "device_mem_reserved_mb": null,
+  "agreement_fp32": 0.9779
+}

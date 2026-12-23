@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "model": "resnet18",
+  "variant": "ort_cpu_int8",
+  "threads": 2,
+  "latency_p50_ms": 8.506,
+  "latency_p95_ms": 36.701,
+  "throughput_b64": 219.6,
+  "cv_throughput": 0.0398,
+  "accuracy": 0.9645,
+  "macro_f1": 0.9654,
+  "rss_peak_mb": 1169.9,
+  "window_start": 1797520282.6484096,
+  "window_end": 1797520295.0546496,
+  "images_in_window": 2752,
+  "engine": "ONNX Runtime",
+  "device": "cpu",
+  "precision": "INT8",
+  "model_size_mb": 10.81,
+  "active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "device_mem_peak_mb": null,
+  "device_mem_reserved_mb": null,
+  "agreement_fp32": 0.9993
+}

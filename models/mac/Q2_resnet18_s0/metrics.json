@@ -1,0 +1,100 @@
+{
+  "model": "resnet18",
+  "device": "mps",
+  "epochs": 5,
+  "batch": 64,
+  "input_scale": 1.0,
+  "data_on_device": false,
+  "amp": "off",
+  "channels_last": false,
+  "compile": false,
+  "lr": 0.001,
+  "seed": 0,
+  "scaler": "нет",
+  "train_seconds": 1963.1,
+  "test": {
+    "accuracy": 0.9635714285714285,
+    "macro_f1": 0.9644331144640319,
+    "recall": {
+      "normal": 0.9683333333333334,
+      "faded": 0.9016666666666666,
+      "background": 0.9616666666666667,
+      "vertical_line": 0.9916666666666667,
+      "repeating": 0.9433333333333334,
+      "ghosting": 0.9916666666666667,
+      "smear": 0.9866666666666667
+    },
+    "confusion": [
+      [
+        581,
+        14,
+        2,
+        0,
+        1,
+        2,
+        0
+      ],
+      [
+        56,
+        541,
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        18,
+        2,
+        577,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        1,
+        595,
+        1,
+        0,
+        0
+      ],
+      [
+        34,
+        0,
+        0,
+        0,
+        566,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        595,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        592
+      ]
+    ]
+  },
+  "rss_peak_mb": 2544.5,
+  "params": 11173831,
+  "device_mem_peak_mb": 183.9,
+  "device_mem_reserved_mb": 3976.2,
+  "skipped_steps": 0,
+  "nonfinite_loss": 0,
+  "grad_scale": null
+}

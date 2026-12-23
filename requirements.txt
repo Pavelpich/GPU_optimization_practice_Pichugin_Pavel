@@ -1,0 +1,18 @@
+# Версии, с которыми проводились замеры на стенде A (Mac, Python 3.13.0)
+torch==2.15.0
+torchvision==0.29.2
+onnx==1.23.2
+onnxscript==0.7.2
+onnxruntime==1.32.0
+coremltools==9.0; sys_platform == "darwin"
+numpy==2.5.5
+pillow==13.0.0
+pandas==3.1.2
+matplotlib==3.11.2
+psutil==7.2.2
+fastapi==0.168.1
+uvicorn==0.58.0
+python-multipart==0.0.34
+jinja2==3.1.6
+httpx==0.29.0
+pytest==9.2.0

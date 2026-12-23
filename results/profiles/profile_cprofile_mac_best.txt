@@ -1,0 +1,40 @@
+время шагов по часам: 14.582 с на 20 шагов
+
+         62101 function calls (58866 primitive calls) in 14.582 seconds
+
+   Ordered by: cumulative time
+   List reduced from 250 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       20    0.006    0.000   14.340    0.717 /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/train.py:252(step)
+     1260   13.439    0.011   13.439    0.011 {method 'item' of 'torch._C.TensorBase' objects}
+  1540/40    0.005    0.000    0.420    0.010 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1783(_wrapped_call_impl)
+  1540/40    0.008    0.000    0.420    0.010 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/nn/modules/module.py:1791(_call_impl)
+       20    0.000    0.000    0.412    0.021 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torchvision/models/resnet.py:284(forward)
+       20    0.001    0.000    0.412    0.021 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torchvision/models/resnet.py:266(_forward_impl)
+   140/80    0.001    0.000    0.360    0.004 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/nn/modules/container.py:254(forward)
+      160    0.010    0.000    0.357    0.002 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torchvision/models/resnet.py:89(forward)
+       20    0.000    0.000    0.345    0.017 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/_tensor.py:566(backward)
+       20    0.001    0.000    0.345    0.017 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/autograd/__init__.py:255(backward)
+       20    0.001    0.000    0.342    0.017 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/autograd/graph.py:1100(_engine_run_backward)
+       20    0.341    0.017    0.341    0.017 {method 'run_backward' of 'torch._C._EngineBase' objects}
+      400    0.003    0.000    0.260    0.001 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/nn/modules/batchnorm.py:176(forward)
+    64/20    0.010    0.000    0.241    0.012 {built-in method builtins.next}
+      400    0.005    0.000    0.230    0.001 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/nn/functional.py:2865(batch_norm)
+      400    0.222    0.001    0.222    0.001 {built-in method torch.batch_norm}
+       60    0.181    0.003    0.181    0.003 {method 'to' of 'torch._C.TensorBase' objects}
+       20    0.000    0.000    0.181    0.009 /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/train.py:168(onthefly_batches)
+       20    0.000    0.000    0.115    0.006 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/optim/lr_scheduler.py:162(wrapper)
+       20    0.001    0.000    0.114    0.006 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/optim/optimizer.py:546(wrapper)
+       20    0.001    0.000    0.110    0.006 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/optim/optimizer.py:59(_use_grad)
+       20    0.000    0.000    0.109    0.005 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/optim/adam.py:215(step)
+       20    0.000    0.000    0.100    0.005 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/optim/optimizer.py:140(maybe_fallback)
+       20    0.000    0.000    0.100    0.005 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/optim/adam.py:903(adam)
+       20    0.030    0.001    0.098    0.005 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/optim/adam.py:348(_single_tensor_adam)
+      400    0.001    0.000    0.091    0.000 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/nn/modules/conv.py:564(forward)
+      400    0.001    0.000    0.090    0.000 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/nn/modules/conv.py:546(_conv_forward)
+      400    0.089    0.000    0.089    0.000 {built-in method torch.conv2d}
+     1640    0.033    0.000    0.033    0.000 {method 'add_' of 'torch._C.TensorBase' objects}
+       20    0.000    0.000    0.030    0.002 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py:1470(_next_data)
+
+

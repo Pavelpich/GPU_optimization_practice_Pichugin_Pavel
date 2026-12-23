@@ -1,0 +1,17 @@
+stand,model,format,file,size_mb,method,status,note
+mac,resnet18,torch_fp32,exports/mac/resnet18/resnet18_fp32.pt,42.7,,ok,
+mac,resnet18,torch_fp16,exports/mac/resnet18/resnet18_fp16.pt,21.37,,ok,
+mac,resnet18,onnx_fp32,exports/mac/resnet18/resnet18_fp32.onnx,42.69,"torch.export, opset 18",ok,"макс. расхождение с PyTorch 3.34e-06, совпадение классов 1.000"
+mac,resnet18,onnx_fp32_b1,exports/mac/resnet18/resnet18_fp32_b1.onnx,42.69,"torch.export, opset 18",ok,фиксированный пакет
+mac,resnet18,onnx_fp32_b64,exports/mac/resnet18/resnet18_fp32_b64.onnx,42.69,"torch.export, opset 18",ok,фиксированный пакет
+mac,resnet18,onnx_int8,exports/mac/resnet18/resnet18_int8.onnx,10.81,"QDQ, по каналам, MinMax, калибровка 400 изобр.",ok,8.6 с
+mac,resnet18,coreml_fp16,exports/mac/resnet18/resnet18_fp16.mlpackage,21.34,"coremltools, ML Program",ok,1.5 с
+mac,resnet18,coreml_w8,exports/mac/resnet18/resnet18_w8.mlpackage,10.71,"coremltools, ML Program",ok,1.1 с
+mac,mobilenet_v3_small,torch_fp32,exports/mac/light/mobilenet_v3_small_fp32.pt,5.94,,ok,
+mac,mobilenet_v3_small,torch_fp16,exports/mac/light/mobilenet_v3_small_fp16.pt,3.0,,ok,
+mac,mobilenet_v3_small,onnx_fp32,exports/mac/light/mobilenet_v3_small_fp32.onnx,6.08,"torch.export, opset 18",ok,"макс. расхождение с PyTorch 2.62e-06, совпадение классов 1.000"
+mac,mobilenet_v3_small,onnx_fp32_b1,exports/mac/light/mobilenet_v3_small_fp32_b1.onnx,6.08,"torch.export, opset 18",ok,фиксированный пакет
+mac,mobilenet_v3_small,onnx_fp32_b64,exports/mac/light/mobilenet_v3_small_fp32_b64.onnx,6.08,"torch.export, opset 18",ok,фиксированный пакет
+mac,mobilenet_v3_small,onnx_int8,exports/mac/light/mobilenet_v3_small_int8.onnx,1.72,"QDQ, по каналам, MinMax, калибровка 400 изобр.",ok,1.4 с
+mac,mobilenet_v3_small,coreml_fp16,exports/mac/light/mobilenet_v3_small_fp16.mlpackage,3.0,"coremltools, ML Program",ok,2.1 с
+mac,mobilenet_v3_small,coreml_w8,exports/mac/light/mobilenet_v3_small_w8.mlpackage,1.6,"coremltools, ML Program",ok,2.3 с

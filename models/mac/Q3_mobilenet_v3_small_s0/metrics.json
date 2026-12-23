@@ -1,0 +1,100 @@
+{
+  "model": "mobilenet_v3_small",
+  "device": "mps",
+  "epochs": 5,
+  "batch": 64,
+  "input_scale": 1.0,
+  "data_on_device": false,
+  "amp": "off",
+  "channels_last": false,
+  "compile": false,
+  "lr": 0.001,
+  "seed": 0,
+  "scaler": "нет",
+  "train_seconds": 523.3,
+  "test": {
+    "accuracy": 0.9333333333333333,
+    "macro_f1": 0.9352175114243731,
+    "recall": {
+      "normal": 0.9333333333333333,
+      "faded": 0.9033333333333333,
+      "background": 0.9633333333333334,
+      "vertical_line": 0.9866666666666667,
+      "repeating": 0.795,
+      "ghosting": 0.98,
+      "smear": 0.9716666666666667
+    },
+    "confusion": [
+      [
+        560,
+        22,
+        7,
+        0,
+        6,
+        2,
+        3
+      ],
+      [
+        56,
+        542,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        15,
+        3,
+        578,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        1,
+        592,
+        5,
+        0,
+        0
+      ],
+      [
+        113,
+        6,
+        2,
+        0,
+        477,
+        1,
+        1
+      ],
+      [
+        11,
+        0,
+        1,
+        0,
+        0,
+        588,
+        0
+      ],
+      [
+        17,
+        0,
+        0,
+        0,
+        0,
+        0,
+        583
+      ]
+    ]
+  },
+  "rss_peak_mb": 2509.2,
+  "params": 1524743,
+  "device_mem_peak_mb": 37.4,
+  "device_mem_reserved_mb": 3308.2,
+  "skipped_steps": 0,
+  "nonfinite_loss": 0,
+  "grad_scale": null
+}

@@ -1,0 +1,489 @@
+### полный замер на Mac, 2026-12-17 08:41:35
+=== 2026-12-17 08:41:35 начало: env
+Torch version 2.15.0 has not been tested with coremltools. You may run into unexpected errors. Torch 2.7.0 is the most recent version that has been tested.
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/17 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  94%|█████████▍| 16/17 [00:00<00:00, 3110.35 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 4565.97 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:00<00:00, 5080.18 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 12768.05 passes/s]
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/5 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops:  80%|████████  | 4/5 [00:00<00:00, 3861.27 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 8996.79 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:00<00:00, 6278.50 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 13636.32 passes/s]
+{
+  "stand": "mac",
+  "created": "2026-12-17T08:41:35",
+  "platform": "macOS-15.7.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "hardware": {
+    "cpu": "Apple M4",
+    "cpu_cores": 10,
+    "cpu_performance_cores": "4",
+    "cpu_efficiency_cores": "6",
+    "memory_gb": 16.0,
+    "os": "ProductName: macOS ProductVersion: 15.7.1 BuildVersion: 24G231",
+    "model": "MacBook Air",
+    "model_id": "Mac16,13",
+    "chip": "Apple M4",
+    "processors": "proc 10:4:6",
+    "gpu": "Apple M4",
+    "gpu_cores": "10",
+    "metal": "spdisplays_metal3",
+    "power_source": "AC",
+    "low_power_mode": "0"
+  },
+  "packages": {
+    "python": "3.13.0",
+    "torch": "2.15.0",
+    "torchvision": "0.29.2",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "onnxscript": "0.7.2",
+    "coremltools": "9.0",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "pandas": "3.1.2",
+    "matplotlib": "3.11.2",
+    "fastapi": "0.168.1",
+    "psutil": "7.2.2"
+  },
+  "torch": {
+    "torch": "2.15.0",
+    "num_threads": 4,
+    "mps_built": true,
+    "mps_available": true,
+    "cuda_available": false,
+    "mps_recommended_max_memory_gb": 10.67
+  },
+  "probe_mps": {
+    "autocast_available": {
+      "status": "ok",
+      "value": true,
+      "sec": 0.0
+    },
+    "fp32_train": {
+      "status": "ok",
+      "value": 1.9632,
+      "sec": 0.63
+    },
+    "fp16_autocast_train": {
+      "status": "ok",
+      "value": 1.9155,
+      "sec": 0.13
+    },
+    "bf16_autocast_train": {
+      "status": "ok",
+      "value": 1.9062,
+      "sec": 0.04
+    },
+    "fp16_grad_scaler": {
+      "status": "ok",
+      "value": 1.9661,
+      "sec": 0.01
+    },
+    "channels_last_train": {
+      "status": "ok",
+      "value": 1.9004,
+      "sec": 0.04
+    },
+    "fp16_inference": {
+      "status": "ok",
+      "value": 0.6204,
+      "sec": 0.01
+    }
+  },
+  "probe_cpu": {
+    "autocast_available": {
+      "status": "ok",
+      "value": true,
+      "sec": 0.0
+    },
+    "fp32_train": {
+      "status": "ok",
+      "value": 1.7632,
+      "sec": 0.01
+    },
+    "fp16_autocast_train": {
+      "status": "ok",
+      "value": 1.8257,
+      "sec": 0.0
+    },
+    "bf16_autocast_train": {
+      "status": "ok",
+      "value": 1.9809,
+      "sec": 0.0
+    },
+    "fp16_grad_scaler": {
+      "status": "ok",
+      "value": 1.9538,
+      "sec": 0.0
+    },
+    "channels_last_train": {
+      "status": "ok",
+      "value": 2.0131,
+      "sec": 0.0
+    },
+    "fp16_inference": {
+      "status": "ok",
+      "value": 6.3981,
+      "sec": 0.0
+    }
+  },
+  "onnxruntime": {
+    "providers": [
+      "CoreMLExecutionProvider",
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "coreml": {
+    "version": "9.0",
+    "import_warnings": [],
+    "convert_traced": {
+      "status": "ok",
+      "value": [
+        "var_24"
+      ],
+      "warnings": [
+        "`torch.jit.trace` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+        "`torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`.",
+        "`torch.jit.trace_method` is deprecated. Please switch to `torch.compile` or `torch.export`."
+      ],
+      "sec": 0.22
+    },
+    "convert_exported": {
+      "status": "ok",
+      "value": [
+        "linear"
+      ],
+      "warnings": [
+        "Function _TORCH_OPS_REGISTRY.__contains__ is deprecated and will be removed in 7.2.; Please use coremltools.converters.mil.frontend.torch.register_torch_op",
+        "Function _TORCH_OPS_REGISTRY.__contains__ is deprecated and will be removed in 7.2.; Please use coremltools.converters.mil.frontend.torch.register_torch_op",
+        "Function _TORCH_OPS_REGISTRY.__contains__ is deprecated and will be removed in 7.2.; Please use coremltools.converters.mil.frontend.torch.register_torch_op"
+      ],
+      "sec": 0.32
+    }
+  }
+}
+сохранено: results/env_mac.json
+=== 2026-12-17 08:41:39 готово: env
+=== 2026-12-17 08:41:39 начало: data
+train: 21000 изображений за 27.1 с (776 изобр./с, процессов 8)
+val: 2100 изображений за 2.9 с (725 изобр./с, процессов 8)
+test: 4200 изображений за 5.8 с (719 изобр./с, процессов 8)
+=== 2026-12-17 08:42:15 готово: data
+=== 2026-12-17 08:42:15 начало: hashes
+совпало хешей: 150 из 150
+=== 2026-12-17 08:42:16 готово: hashes
+=== 2026-12-17 08:42:16 начало: samples
+Matplotlib is building the font cache; this may take a moment.
+сетка примеров: results/figures/samples.png
+=== 2026-12-17 08:42:24 готово: samples
+=== 2026-12-17 08:42:24 начало: train_ladder
+[2026-12-17 08:42:25] A_T0_cpu: --steps 30 --warmup 5 --bench-out logs/train_ladder/json/A_T0_cpu.json --model resnet18 --data onthefly --workers 0 --batch 64 --amp off --device cpu --sync-every-step
+    23.7 изобр./с, ожидание данных 14 %
+[2026-12-17 08:45:04] A_T1_gpu_naive: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T1_gpu_naive.json --model resnet18 --data onthefly --workers 0 --batch 64 --amp off --device mps --sync-every-step
+    75.3 изобр./с, ожидание данных 45 %
+[2026-12-17 08:48:38] A_T2_workers2: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T2_workers2.json --model resnet18 --data onthefly --workers 2 --batch 64 --amp off --device mps --sync-every-step
+    131.1 изобр./с, ожидание данных 0 %
+[2026-12-17 08:51:18] A_T2_workers4: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T2_workers4.json --model resnet18 --data onthefly --workers 4 --batch 64 --amp off --device mps --sync-every-step
+    122.1 изобр./с, ожидание данных 1 %
+[2026-12-17 08:54:13] A_T2_workers8: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T2_workers8.json --model resnet18 --data onthefly --workers 8 --batch 64 --amp off --device mps --sync-every-step
+    122.6 изобр./с, ожидание данных 1 %
+[2026-12-17 08:57:30] A_T3_memory: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T3_memory.json --model resnet18 --data memory --workers 0 --batch 64 --amp off --device mps --sync-every-step
+    127.4 изобр./с, ожидание данных 0 %
+[2026-12-17 09:00:03] A_T3_memory_on_device: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T3_memory_on_device.json --model resnet18 --data memory --workers 0 --batch 64 --amp off --device mps --sync-every-step --data-on-device
+    118.8 изобр./с, ожидание данных 0 %
+[2026-12-17 09:02:39] A_T4_no_sync: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T4_no_sync.json --model resnet18 --data onthefly --workers 2 --batch 64 --amp off --device mps
+    112.8 изобр./с, ожидание данных 92 %
+[2026-12-17 09:05:41] A_T5_amp_fp16: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T5_amp_fp16.json --model resnet18 --data onthefly --workers 2 --batch 64 --amp fp16 --device mps --sync-every-step
+    93.2 изобр./с, ожидание данных 6 %
+[2026-12-17 09:08:52] A_T5_amp_bf16: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T5_amp_bf16.json --model resnet18 --data onthefly --workers 2 --batch 64 --amp bf16 --device mps --sync-every-step
+    119.6 изобр./с, ожидание данных 1 %
+[2026-12-17 09:11:43] A_T6_channels_last: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T6_channels_last.json --model resnet18 --data onthefly --workers 2 --batch 64 --amp off --device mps --channels-last --sync-every-step
+    79.8 изобр./с, ожидание данных 1 %
+[2026-12-17 09:15:18] A_T7_batch128: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T7_batch128.json --model resnet18 --data onthefly --workers 2 --batch 128 --amp off --device mps --sync-every-step
+    80.0 изобр./с, ожидание данных 2 %
+[2026-12-17 09:20:48] A_T7_batch256: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T7_batch256.json --model resnet18 --data onthefly --workers 2 --batch 256 --amp off --device mps --sync-every-step
+    60.6 изобр./с, ожидание данных 4 %
+[2026-12-17 09:33:25] A_T8_compile: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T8_compile.json --model resnet18 --data onthefly --workers 2 --batch 64 --amp off --device mps --compile --sync-every-step
+    114.6 изобр./с, ожидание данных 1 %
+[2026-12-17 09:36:27] A_T9_mobilenet_v3_small: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T9_mobilenet_v3_small.json --model mobilenet_v3_small --data onthefly --workers 2 --batch 64 --amp off --device mps --sync-every-step
+    196.3 изобр./с, ожидание данных 38 %
+[2026-12-17 09:38:39] A_T9_efficientnet_b0: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/A_T9_efficientnet_b0.json --model efficientnet_b0 --data onthefly --workers 2 --batch 64 --amp off --device mps --sync-every-step
+    53.7 изобр./с, ожидание данных 1 %
+[2026-12-17 09:43:14] B_T9_efficientnet_b0: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T9_efficientnet_b0.json --model efficientnet_b0 --data onthefly --workers 2 --batch 64 --amp off --device mps --sync-every-step
+    53.2 изобр./с, ожидание данных 1 %
+[2026-12-17 09:47:45] B_T9_mobilenet_v3_small: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T9_mobilenet_v3_small.json --model mobilenet_v3_small --data onthefly --workers 2 --batch 64 --amp off --device mps --sync-every-step
+    191.8 изобр./с, ожидание данных 40 %
+[2026-12-17 09:49:56] B_T8_compile: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T8_compile.json --model resnet18 --data onthefly --workers 2 --batch 64 --amp off --device mps --compile --sync-every-step
+    86.9 изобр./с, ожидание данных 0 %
+[2026-12-17 09:53:16] B_T7_batch256: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T7_batch256.json --model resnet18 --data onthefly --workers 2 --batch 256 --amp off --device mps --sync-every-step
+    66.4 изобр./с, ожидание данных 2 %
+[2026-12-17 10:04:58] B_T7_batch128: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T7_batch128.json --model resnet18 --data onthefly --workers 2 --batch 128 --amp off --device mps --sync-every-step
+    93.3 изобр./с, ожидание данных 1 %
+[2026-12-17 10:10:19] B_T6_channels_last: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T6_channels_last.json --model resnet18 --data onthefly --workers 2 --batch 64 --amp off --device mps --channels-last --sync-every-step
+    67.9 изобр./с, ожидание данных 0 %
+[2026-12-17 10:14:11] B_T5_amp_bf16: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T5_amp_bf16.json --model resnet18 --data onthefly --workers 2 --batch 64 --amp bf16 --device mps --sync-every-step
+    103.3 изобр./с, ожидание данных 1 %
+[2026-12-17 10:17:15] B_T5_amp_fp16: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T5_amp_fp16.json --model resnet18 --data onthefly --workers 2 --batch 64 --amp fp16 --device mps --sync-every-step
+    103.4 изобр./с, ожидание данных 1 %
+[2026-12-17 10:20:17] B_T4_no_sync: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T4_no_sync.json --model resnet18 --data onthefly --workers 2 --batch 64 --amp off --device mps
+    101.9 изобр./с, ожидание данных 93 %
+[2026-12-17 10:23:18] B_T3_memory_on_device: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T3_memory_on_device.json --model resnet18 --data memory --workers 0 --batch 64 --amp off --device mps --sync-every-step --data-on-device
+    91.3 изобр./с, ожидание данных 0 %
+[2026-12-17 10:26:20] B_T3_memory: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T3_memory.json --model resnet18 --data memory --workers 0 --batch 64 --amp off --device mps --sync-every-step
+    90.1 изобр./с, ожидание данных 0 %
+[2026-12-17 10:29:31] B_T2_workers8: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T2_workers8.json --model resnet18 --data onthefly --workers 8 --batch 64 --amp off --device mps --sync-every-step
+    92.1 изобр./с, ожидание данных 2 %
+[2026-12-17 10:33:16] B_T2_workers4: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T2_workers4.json --model resnet18 --data onthefly --workers 4 --batch 64 --amp off --device mps --sync-every-step
+    112.2 изобр./с, ожидание данных 1 %
+[2026-12-17 10:36:19] B_T2_workers2: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T2_workers2.json --model resnet18 --data onthefly --workers 2 --batch 64 --amp off --device mps --sync-every-step
+    95.2 изобр./с, ожидание данных 4 %
+[2026-12-17 10:39:26] B_T1_gpu_naive: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/B_T1_gpu_naive.json --model resnet18 --data onthefly --workers 0 --batch 64 --amp off --device mps --sync-every-step
+    51.1 изобр./с, ожидание данных 46 %
+[2026-12-17 10:43:53] B_T0_cpu: --steps 30 --warmup 5 --bench-out logs/train_ladder/json/B_T0_cpu.json --model resnet18 --data onthefly --workers 0 --batch 64 --amp off --device cpu --sync-every-step
+    20.2 изобр./с, ожидание данных 14 %
+[2026-12-17 10:46:44] drift_T1_gpu_naive: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/drift_T1_gpu_naive.json --model resnet18 --data onthefly --workers 0 --batch 64 --amp off --device mps --sync-every-step
+    56.8 изобр./с, ожидание данных 40 %
+[2026-12-17 10:50:53] drift_T2_workers2: --steps 150 --warmup 25 --bench-out logs/train_ladder/json/drift_T2_workers2.json --model resnet18 --data onthefly --workers 2 --batch 64 --amp off --device mps --sync-every-step
+    98.0 изобр./с, ожидание данных 1 %
+сводка: results/train_ladder_mac.csv
+=== 2026-12-17 10:53:01 готово: train_ladder
+=== 2026-12-17 10:53:01 начало: profile
+USDT:2026-12-17 10:53:36 40682:4967223 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 10:53:58 40682:4967223 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-17 10:54:48 40682:4967223 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-17 10:55:02 40682:4967223 SyncActivityProfilerHandler.cpp:46] profiler_stop
+профили: results/profile_mac.csv
+=== 2026-12-17 10:55:25 готово: profile
+=== 2026-12-17 10:55:25 начало: quality
+лучшая настройка из лестницы (проход B: T2 workers=4, 112.2 изобр./с): {'model': 'resnet18', 'data': 'onthefly', 'workers': 4, 'batch': 64, 'amp': 'off', 'channels_last': False, 'compile': False, 'sync_every_step': True, 'data_on_device': False, 'cudnn_benchmark': False, 'device': 'mps'}
+[10:55:26] Q1_resnet18_s0: --device mps --data memory --model resnet18 --epochs 10 --seed 0 --batch 64 --amp off --out models/mac/Q1_resnet18_s0 --data-dir data --input-scale 1.0 --sync-every-step
+### полный замер на Mac, 2026-12-17 11:30:26
+--- env: уже выполнен, пропуск
+--- data: уже выполнен, пропуск
+--- hashes: уже выполнен, пропуск
+--- samples: уже выполнен, пропуск
+--- train_ladder: уже выполнен, пропуск
+--- profile: уже выполнен, пропуск
+=== 2026-12-17 11:30:26 начало: quality
+лучшая настройка из лестницы (проход B: T2 workers=4, 112.2 изобр./с): {'model': 'resnet18', 'data': 'onthefly', 'workers': 4, 'batch': 64, 'amp': 'off', 'channels_last': False, 'compile': False, 'sync_every_step': True, 'data_on_device': False, 'cudnn_benchmark': False, 'device': 'mps'}
+[11:30:28] Q1_resnet18_s0: --device mps --data memory --model resnet18 --epochs 5 --seed 0 --batch 64 --amp off --out models/mac/Q1_resnet18_s0 --data-dir data --input-scale 1.0 --sync-every-step
+    точность 0.9636, macro-F1 0.9644, 1840 с
+[12:02:32] Q2_resnet18_s0: --device mps --data memory --model resnet18 --epochs 5 --seed 0 --batch 64 --amp off --out models/mac/Q2_resnet18_s0 --data-dir data --input-scale 1.0
+    точность 0.9636, macro-F1 0.9644, 1963 с
+[12:36:39] Q1_resnet18_s1: --device mps --data memory --model resnet18 --epochs 5 --seed 1 --batch 64 --amp off --out models/mac/Q1_resnet18_s1 --data-dir data --input-scale 1.0 --sync-every-step
+    точность 0.9643, macro-F1 0.9652, 1895 с
+[13:09:37] Q2_resnet18_s1: --device mps --data memory --model resnet18 --epochs 5 --seed 1 --batch 64 --amp off --out models/mac/Q2_resnet18_s1 --data-dir data --input-scale 1.0
+    точность 0.9643, macro-F1 0.9652, 1697 с
+[13:39:16] Q3_mobilenet_v3_small_s0: --device mps --data memory --model mobilenet_v3_small --epochs 5 --seed 0 --batch 64 --amp off --out models/mac/Q3_mobilenet_v3_small_s0 --data-dir data --input-scale 1.0
+    точность 0.9333, macro-F1 0.9352, 523 с
+[13:49:09] Q4_efficientnet_b0_s0: --device mps --data memory --model efficientnet_b0 --epochs 5 --seed 0 --batch 64 --amp off --out models/mac/Q4_efficientnet_b0_s0 --data-dir data --input-scale 1.0
+    ошибка: TimeoutExpired: Command '['/Users/pavel/practice2/.venv/bin/python', 'train.py', '--device', 'mps', '--data', 'memory', '--model', 'efficientnet_b0', '--epochs', '5', '--seed', '0', '--batch', '64', '--amp', 'off', '--out', 'models/mac/Q4_efficientnet_b0_s0', '--data-dir', 'data', '--input-scale', '1.0']' timed out after 5399.999962333008 seconds
+[15:20:12] Q5_resnet18_s0: --device mps --data memory --model resnet18 --epochs 5 --seed 0 --batch 64 --amp off --out models/mac/Q5_resnet18_s0 --data-dir data --input-scale 0.75
+    точность 0.9564, macro-F1 0.9577, 1028 с
+[15:38:40] Q6_resnet18_s0: --device mps --data memory --model resnet18 --epochs 5 --seed 0 --batch 64 --amp bf16 --out models/mac/Q6_resnet18_s0 --data-dir data --input-scale 1.0
+    точность 0.9631, macro-F1 0.9640, 1473 с
+=== 2026-12-17 16:03:34 готово: quality
+лучшие модели: models/mac/Q1_resnet18_s1 и models/mac/Q3_mobilenet_v3_small_s0
+=== 2026-12-17 16:03:38 начало: export_resnet
+Torch version 2.15.0 has not been tested with coremltools. You may run into unexpected errors. Torch 2.7.0 is the most recent version that has been tested.
+[torch.onnx] Obtain model graph for `ResNet([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `ResNet([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[torch.onnx] Obtain model graph for `ResNet([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `ResNet([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[torch.onnx] Obtain model graph for `ResNet([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `ResNet([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/203 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 202/203 [00:00<00:00, 7858.44 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 607.08 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:  44%|████▍     | 42/95 [00:00<00:00, 413.19 passes/s]Running MIL default pipeline:  88%|████████▊ | 84/95 [00:00<00:00, 200.46 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:00<00:00, 227.80 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 1111.52 passes/s]
+Running compression pass linear_quantize_weights:   0%|          | 0/41 [00:00<?, ? ops/s]Running compression pass linear_quantize_weights:  90%|█████████ | 37/41 [00:00<00:00, 340.64 ops/s]Running compression pass linear_quantize_weights: 100%|██████████| 41/41 [00:00<00:00, 300.92 ops/s]
+Running MIL frontend_milinternal pipeline: 0 passes [00:00, ? passes/s]Running MIL frontend_milinternal pipeline: 0 passes [00:00, ? passes/s]
+Running MIL default pipeline:   0%|          | 0/92 [00:00<?, ? passes/s]Running MIL default pipeline:  72%|███████▏  | 66/92 [00:00<00:00, 655.34 passes/s]Running MIL default pipeline: 100%|██████████| 92/92 [00:00<00:00, 641.82 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 776.35 passes/s]
+torch_fp32         42.7 МБ  ok 
+torch_fp16        21.37 МБ  ok 
+onnx_fp32         42.69 МБ  ok макс. расхождение с PyTorch 3.34e-06, совпадение классов 1.000
+onnx_fp32_b1      42.69 МБ  ok фиксированный пакет
+onnx_fp32_b64     42.69 МБ  ok фиксированный пакет
+onnx_int8         10.81 МБ  ok 8.6 с
+coreml_fp16       21.34 МБ  ok 1.5 с
+coreml_w8         10.71 МБ  ok 1.1 с
+=== 2026-12-17 16:03:58 готово: export_resnet
+=== 2026-12-17 16:03:58 начало: infer_resnet
+[16:03:59] resnet18 torch_cpu_fp32
+    p50 19.34 мс, 44 изобр./с, точность 0.9643
+[16:07:11] resnet18 torch_mps_fp32
+    p50 3.99 мс, 336 изобр./с, точность 0.9643
+[16:08:42] resnet18 torch_mps_fp16
+    p50 3.95 мс, 478 изобр./с, точность 0.9645
+[16:10:07] resnet18 torch_mps_fp16_cl
+    p50 5.42 мс, 512 изобр./с, точность 0.9645
+[16:11:33] resnet18 torch_mps_compile
+    p50 6.85 мс, 516 изобр./с, точность 0.9643
+[16:13:03] resnet18 ort_cpu_fp32
+    p50 11.61 мс, 70 изобр./с, точность 0.9643
+[16:15:33] resnet18 ort_cpu_int8
+    p50 3.84 мс, 238 изобр./с, точность 0.9645
+[16:17:07] resnet18 ort_coreml_ep
+    p50 2.40 мс, 519 изобр./с, точность 0.9643
+[16:18:34] resnet18 coreml_fp16_cpu_gpu
+    p50 2.36 мс, 620 изобр./с, точность 0.9645
+[16:19:59] resnet18 coreml_fp16_all
+    p50 0.80 мс, 2116 изобр./с, точность 0.9645
+[16:21:17] resnet18 coreml_w8_all
+    p50 0.64 мс, 2118 изобр./с, точность 0.9648
+=== 2026-12-17 16:21:35 готово: infer_resnet
+=== 2026-12-17 16:21:35 начало: export_light
+Torch version 2.15.0 has not been tested with coremltools. You may run into unexpected errors. Torch 2.7.0 is the most recent version that has been tested.
+[torch.onnx] Obtain model graph for `MobileNetV3([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `MobileNetV3([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[torch.onnx] Obtain model graph for `MobileNetV3([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `MobileNetV3([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+[torch.onnx] Obtain model graph for `MobileNetV3([...]` with `torch.export.export(..., strict=False)`...
+[torch.onnx] Obtain model graph for `MobileNetV3([...]` with `torch.export.export(..., strict=False)`... ✅
+[torch.onnx] Run decompositions...
+[torch.onnx] Run decompositions... ✅
+[torch.onnx] Translate the graph into ONNX...
+[torch.onnx] Translate the graph into ONNX... ✅
+[torch.onnx] Optimize the ONNX graph...
+[torch.onnx] Optimize the ONNX graph... ✅
+Converting PyTorch Frontend ==> MIL Ops:   0%|          | 0/397 [00:00<?, ? ops/s]Converting PyTorch Frontend ==> MIL Ops: 100%|█████████▉| 396/397 [00:00<00:00, 7550.02 ops/s]
+Running MIL frontend_pytorch pipeline:   0%|          | 0/5 [00:00<?, ? passes/s]Running MIL frontend_pytorch pipeline: 100%|██████████| 5/5 [00:00<00:00, 263.00 passes/s]
+Running MIL default pipeline:   0%|          | 0/95 [00:00<?, ? passes/s]Running MIL default pipeline:  29%|██▉       | 28/95 [00:00<00:00, 274.75 passes/s]Running MIL default pipeline:  59%|█████▉    | 56/95 [00:00<00:00, 210.74 passes/s]Running MIL default pipeline:  82%|████████▏ | 78/95 [00:00<00:00, 150.26 passes/s]Running MIL default pipeline: 100%|██████████| 95/95 [00:00<00:00, 177.61 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 347.50 passes/s]
+Running compression pass linear_quantize_weights:   0%|          | 0/106 [00:00<?, ? ops/s]Running compression pass linear_quantize_weights: 100%|██████████| 106/106 [00:00<00:00, 3103.60 ops/s]
+Running MIL frontend_milinternal pipeline: 0 passes [00:00, ? passes/s]Running MIL frontend_milinternal pipeline: 0 passes [00:00, ? passes/s]
+Running MIL default pipeline:   0%|          | 0/92 [00:00<?, ? passes/s]Running MIL default pipeline:  28%|██▊       | 26/92 [00:00<00:00, 251.08 passes/s]Running MIL default pipeline:  57%|█████▋    | 52/92 [00:00<00:00, 231.04 passes/s]Running MIL default pipeline:  83%|████████▎ | 76/92 [00:00<00:00, 228.47 passes/s]Running MIL default pipeline: 100%|██████████| 92/92 [00:00<00:00, 221.01 passes/s]
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 248.80 passes/s]
+torch_fp32         5.94 МБ  ok 
+torch_fp16          3.0 МБ  ok 
+onnx_fp32          6.08 МБ  ok макс. расхождение с PyTorch 2.62e-06, совпадение классов 1.000
+onnx_fp32_b1       6.08 МБ  ok фиксированный пакет
+onnx_fp32_b64      6.08 МБ  ok фиксированный пакет
+onnx_int8          1.72 МБ  ok 1.4 с
+coreml_fp16         3.0 МБ  ok 2.1 с
+coreml_w8           1.6 МБ  ok 2.3 с
+=== 2026-12-17 16:21:50 готово: export_light
+=== 2026-12-17 16:21:50 начало: infer_light
+[16:21:51] mobilenet_v3_small torch_cpu_fp32
+    p50 33.42 мс, 52 изобр./с, точность 0.9333
+[16:24:58] mobilenet_v3_small torch_mps_fp32
+    p50 4.35 мс, 1239 изобр./с, точность 0.9333
+[16:26:18] mobilenet_v3_small torch_mps_fp16
+    p50 4.00 мс, 1882 изобр./с, точность 0.9333
+[16:27:39] mobilenet_v3_small ort_cpu_fp32
+    p50 2.40 мс, 578 изобр./с, точность 0.9333
+[16:29:02] mobilenet_v3_small ort_cpu_int8
+    p50 2.00 мс, 1006 изобр./с, точность 0.9262
+[16:30:21] mobilenet_v3_small coreml_fp16_all
+    p50 0.31 мс, 7144 изобр./с, точность 0.9331
+=== 2026-12-17 16:30:38 готово: infer_light
+=== 2026-12-17 16:30:38 начало: infer_resnet_reverse
+[16:30:40] resnet18 coreml_fp16_all
+    p50 0.79 мс, 2116 изобр./с, точность 0.9645
+[16:31:57] resnet18 ort_cpu_int8
+    p50 3.89 мс, 282 изобр./с, точность 0.9645
+[16:33:28] resnet18 torch_mps_fp16
+    p50 3.93 мс, 572 изобр./с, точность 0.9645
+[16:34:52] resnet18 torch_mps_fp32
+    p50 4.86 мс, 441 изобр./с, точность 0.9643
+[16:36:19] resnet18 torch_cpu_fp32
+    p50 14.48 мс, 50 изобр./с, точность 0.9643
+=== 2026-12-17 16:38:21 готово: infer_resnet_reverse
+=== 2026-12-17 16:38:21 начало: stability
+== 16:38:22 variance
+variance       T0 cpu                       cv_windows                 0.0876  коэффициент вариации по окнам обоих проходов
+variance       T0 cpu                       cv_runs                    0.0777  между проходами A и B
+variance       T1 gpu_naive                 cv_windows                 0.1776  коэффициент вариации по окнам обоих проходов
+variance       T1 gpu_naive                 cv_runs                    0.1914  между проходами A и B
+variance       T2 workers=2                 cv_windows                 0.1598  коэффициент вариации по окнам обоих проходов
+variance       T2 workers=2                 cv_runs                    0.1585  между проходами A и B
+variance       T9 efficientnet_b0           cv_windows                 0.0753  коэффициент вариации по окнам обоих проходов
+variance       T9 efficientnet_b0           cv_runs                    0.0042  между проходами A и B
+variance       T9 mobilenet_v3_small        cv_windows                 0.0945  коэффициент вариации по окнам обоих проходов
+variance       T9 mobilenet_v3_small        cv_runs                    0.0117  между проходами A и B
+drift          T1 gpu_naive                 end_vs_start               0.754 доля повторный замер в конце относительно прохода A
+drift          T2 workers=2                 end_vs_start               0.748 доля повторный замер в конце относительно прохода A
+== 16:38:22 generator
+generator      один seed дважды             same_hash                  20 из 20  
+generator      эталон контейнера            same_hash                  150 из 150  хеши первых образцов совпали с контейнером
+== 16:38:23 amp
+amp            Q6, amp=bf16, batch=64       skipped_steps              0 шагов пропущено GradScaler
+amp            Q6, amp=bf16, batch=64       nonfinite_loss             0 шагов NaN или inf в потерях
+amp            Q6, amp=bf16, batch=64       loss_curve_mean_abs_diff   0.0079  средняя разница с кривой Q1 FP32 по доле обучения
+amp            Q6, amp=bf16, batch=64       final_loss                 0.3515  Q1 FP32: 0.3527
+amp            Q6, amp=bf16, batch=64       accuracy_vs_q1             -0.0005  разность точности с Q1, seed 0
+охлаждение перед long_infer: 600 с
+== 16:48:23 long_infer
+long_infer     resnet18, mps, FP16, пакет 64 minute_01                  578.1 изобр./с 
+long_infer     resnet18, mps, FP16, пакет 64 minute_02                  371.2 изобр./с 
+long_infer     resnet18, mps, FP16, пакет 64 minute_03                  326.4 изобр./с 
+long_infer     resnet18, mps, FP16, пакет 64 minute_04                  328.5 изобр./с 
+long_infer     resnet18, mps, FP16, пакет 64 minute_05                  320.0 изобр./с 
+long_infer     resnet18, mps, FP16, пакет 64 minute_06                  311.5 изобр./с 
+long_infer     resnet18, mps, FP16, пакет 64 minute_07                  308.3 изобр./с 
+long_infer     resnet18, mps, FP16, пакет 64 minute_08                  313.6 изобр./с 
+long_infer     resnet18, mps, FP16, пакет 64 minute_09                  316.8 изобр./с 
+long_infer     resnet18, mps, FP16, пакет 64 minute_10                  317.9 изобр./с 
+long_infer     resnet18, mps, FP16, пакет 64 last_vs_first              0.55 доля скорость в последнюю минуту относительно первой
+охлаждение перед long_train: 600 с
+== 17:08:25 long_train
+long_train     batch=64, amp=off, channels_last=False minute_01                  106.7 изобр./с 
+long_train     batch=64, amp=off, channels_last=False minute_02                  74.7 изобр./с 
+long_train     batch=64, amp=off, channels_last=False minute_03                  64.0 изобр./с 
+long_train     batch=64, amp=off, channels_last=False minute_04                  64.0 изобр./с 
+long_train     batch=64, amp=off, channels_last=False minute_05                  74.7 изобр./с 
+long_train     batch=64, amp=off, channels_last=False minute_06                  64.0 изобр./с 
+long_train     batch=64, amp=off, channels_last=False minute_07                  64.0 изобр./с 
+long_train     batch=64, amp=off, channels_last=False minute_08                  64.0 изобр./с 
+long_train     batch=64, amp=off, channels_last=False minute_09                  64.0 изобр./с 
+long_train     batch=64, amp=off, channels_last=False minute_10                  74.7 изобр./с 
+long_train     batch=64, amp=off, channels_last=False last_vs_first              0.7 доля скорость в последнюю минуту относительно первой
+memory         batch=64, amp=off, channels_last=False device_mem_growth_2000     0.0 МБ с 100 по 600 пакет
+memory         batch=64, amp=off, channels_last=False rss_growth_2000            -9.4 МБ с 100 по 600 пакет
+memory         batch=64, amp=off, channels_last=False batches_total              600 пакетов 
+== 17:19:38 max_batch
+max_batch      amp=off                      max_batch_ok                изобр. ошибка на пакете 64: RuntimeError: invalid low watermark ratio 1.4; PYTORCH_MPS_HIGH_WATERMARK_RATIO=1.0
+=== 2026-12-17 17:19:41 готово: stability
+=== 2026-12-17 17:19:41 начало: figures
+рисунок: results/figures/train_ladder_mac.png
+рисунок: results/figures/infer_mobilenet_v3_small_mac.png
+рисунок: results/figures/infer_resnet18_mac.png
+рисунок: results/figures/stability_mac.png
+рисунок: results/figures/confusion_mac.png
+рисунок: results/figures/strength_mac.png
+рисунок: results/figures/energy_mac.png
+=== 2026-12-17 17:19:42 готово: figures
+### 2026-12-17 17:19:42 замер завершён. Окно с powermetrics можно закрыть (Ctrl+C).

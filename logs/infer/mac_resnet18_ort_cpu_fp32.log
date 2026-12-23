@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "model": "resnet18",
+  "variant": "ort_cpu_fp32",
+  "threads": "по умолчанию",
+  "latency_p50_ms": 11.605,
+  "latency_p95_ms": 14.666,
+  "throughput_b64": 70.1,
+  "cv_throughput": 0.0263,
+  "accuracy": 0.9643,
+  "macro_f1": 0.9652,
+  "rss_peak_mb": 1084.9,
+  "window_start": 1797520390.308471,
+  "window_end": 1797520404.1330152,
+  "images_in_window": 960,
+  "engine": "ONNX Runtime",
+  "device": "cpu",
+  "precision": "FP32",
+  "model_size_mb": 42.69,
+  "active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "device_mem_peak_mb": null,
+  "device_mem_reserved_mb": null,
+  "agreement_fp32": 1.0
+}

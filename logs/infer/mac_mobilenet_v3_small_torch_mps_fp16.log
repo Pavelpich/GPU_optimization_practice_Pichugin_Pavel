@@ -1,0 +1,23 @@
+{
+  "status": "ok",
+  "model": "mobilenet_v3_small",
+  "variant": "torch_mps_fp16",
+  "threads": "по умолчанию",
+  "latency_p50_ms": 3.997,
+  "latency_p95_ms": 15.763,
+  "throughput_b64": 1882.0,
+  "cv_throughput": 0.0258,
+  "accuracy": 0.9333,
+  "macro_f1": 0.9352,
+  "rss_peak_mb": 747.5,
+  "window_start": 1797521184.443224,
+  "window_end": 1797521196.517654,
+  "images_in_window": 23104,
+  "engine": "PyTorch eager",
+  "device": "mps",
+  "precision": "FP16",
+  "model_size_mb": 3.0,
+  "device_mem_peak_mb": 3.0,
+  "device_mem_reserved_mb": 1075.0,
+  "agreement_fp32": 1.0
+}

@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "model": "resnet18",
+  "variant": "ort_cpu_fp32",
+  "threads": 2,
+  "latency_p50_ms": 18.617,
+  "latency_p95_ms": 22.004,
+  "throughput_b64": 67.1,
+  "cv_throughput": 0.0296,
+  "accuracy": 0.9643,
+  "macro_f1": 0.9652,
+  "rss_peak_mb": 1511.2,
+  "window_start": 1797520189.668179,
+  "window_end": 1797520204.0697813,
+  "images_in_window": 960,
+  "engine": "ONNX Runtime",
+  "device": "cpu",
+  "precision": "FP32",
+  "model_size_mb": 42.69,
+  "active_providers": [
+    "CPUExecutionProvider"
+  ],
+  "device_mem_peak_mb": null,
+  "device_mem_reserved_mb": null,
+  "agreement_fp32": 1.0
+}

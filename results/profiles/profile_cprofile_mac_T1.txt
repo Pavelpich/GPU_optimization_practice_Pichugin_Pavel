@@ -1,0 +1,40 @@
+время шагов по часам: 23.009 с на 20 шагов
+
+         4870817 function calls (4867657 primitive calls) in 23.008 seconds
+
+   Ordered by: cumulative time
+   List reduced from 394 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       20    0.003    0.000   12.511    0.626 /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/train.py:252(step)
+     1260   12.296    0.010   12.296    0.010 {method 'item' of 'torch._C.TensorBase' objects}
+    60/20    0.000    0.000   10.497    0.525 {built-in method builtins.next}
+       20    0.000    0.000   10.497    0.525 /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/train.py:168(onthefly_batches)
+       20    0.000    0.000   10.457    0.523 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py:720(__next__)
+       20    0.039    0.002   10.456    0.523 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/utils/data/dataloader.py:783(_next_data)
+       20    0.009    0.000   10.416    0.521 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/torch/utils/data/_utils/fetch.py:49(fetch)
+     1280    0.213    0.000   10.376    0.008 /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/train.py:130(__getitem__)
+     1280    0.060    0.000   10.069    0.008 /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/generate.py:362(sample)
+     1280    0.399    0.000   10.009    0.008 /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/generate.py:332(make_page)
+     1280    2.032    0.002    6.768    0.005 /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/generate.py:301(scan)
+     1280    0.047    0.000    2.279    0.002 /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/generate.py:165(draw_content)
+    63027    0.773    0.000    1.599    0.000 /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/generate.py:56(text_line)
+    14182    0.142    0.000    1.592    0.000 /Users/pavel/practice2/GPU_optimization_practice_Pichugin_Pavel/generate.py:81(draw_paragraph)
+     1280    0.004    0.000    1.240    0.001 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/PIL/Image.py:2925(transform)
+     1280    0.004    0.000    1.220    0.001 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/PIL/Image.py:3019(__transformer)
+     1280    1.212    0.001    1.212    0.001 {method 'transform' of 'ImagingCore' objects}
+     1030    0.005    0.000    1.141    0.001 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/PIL/Image.py:1439(filter)
+     1030    0.001    0.000    1.127    0.001 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/PIL/ImageFilter.py:196(filter)
+     1030    1.126    0.001    1.126    0.001 {method 'gaussian_blur' of 'ImagingCore' objects}
+     1280    0.005    0.000    1.094    0.001 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/PIL/Image.py:2332(resize)
+     1280    0.590    0.000    0.590    0.000 {method 'resize' of 'ImagingCore' objects}
+   265082    0.068    0.000    0.571    0.000 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:48(_wrapfunc)
+     1280    0.010    0.000    0.543    0.000 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/PIL/Image.py:2593(save)
+     1280    0.012    0.000    0.521    0.000 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/PIL/JpegImagePlugin.py:679(_save)
+     1280    0.011    0.000    0.503    0.000 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/PIL/ImageFile.py:650(_save)
+     7879    0.496    0.000    0.496    0.000 {method 'encode' of 'ImagingEncoder' objects}
+     1280    0.013    0.000    0.493    0.000 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/PIL/ImageFile.py:296(load)
+     1280    0.006    0.000    0.487    0.000 /Users/pavel/practice2/.venv/lib/python3.13/site-packages/PIL/ImageFile.py:678(_encode_tile)
+     1477    0.460    0.000    0.460    0.000 {method 'decode' of 'ImagingDecoder' objects}
+
+
