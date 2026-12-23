@@ -50,7 +50,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Все замеры на Mac запускаются одним сценарием, так они и проводились 17.12.2026.
+Все замеры на Mac запускаются одним сценарием
 
 ```bash
 EPOCHS=5 bash mac/run_all.sh
